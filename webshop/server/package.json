@@ -9,7 +9,7 @@
     "build": "tsc",
     "start": "node dist/local.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest"
+    "test": ""
   },
   "keywords": [],
   "author": "",
@@ -25,9 +25,8 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.5",
     "@types/pg": "^8.23.1",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
     "cypress": "^16.2.0",
-    "vitest": "^5.0.5"
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

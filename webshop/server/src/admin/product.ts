@@ -43,3 +43,11 @@ export function updateProduct(
 
   return currentProduct;
 }
+
+export function deleteProduct(id: string): void {
+  const productIndex = products.findIndex((p) => p.id === id);
+
+  if (productIndex !== -1) {
+    products.splice(productIndex, 1);
+  }
+}
