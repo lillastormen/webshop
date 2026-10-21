@@ -8,7 +8,8 @@
     "dev": "tsx watch src/local.ts",
     "build": "tsc",
     "start": "node dist/local.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "vitest"
   },
   "keywords": [],
   "author": "",
@@ -25,6 +26,8 @@
     "@types/node": "^26.6.5",
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "cypress": "^16.2.0",
+    "vitest": "^5.0.5"
   }
 }
