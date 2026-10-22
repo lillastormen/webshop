@@ -32,15 +32,17 @@ export default function ProductsPage() {
 
             <table>
                 {products.map((product) => (
-                    <tr key={product.id}>
-                        <td>{product.name}</td>
-                        <td>{product.price.toFixed(2)} SEK</td>
-                        <td>
-                            {product.stock > 0
-                                ? `${product.stock} in stock`
-                                : 'Out of stock'}
-                        </td>
-                    </tr>
+                    <tbody>
+                        <tr key={product.id}>
+                            <td>{product.name}</td>
+                            <td>{product.price.toFixed(2)} SEK</td>
+                            <td>
+                                {product.stock > 0
+                                    ? `${product.stock} in stock`
+                                    : 'Out of stock'}
+                            </td>
+                        </tr>
+                    </tbody>
                 ))}
             </table>
         </main>

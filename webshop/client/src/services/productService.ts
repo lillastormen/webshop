@@ -6,7 +6,7 @@ export const getProducts = async (): Promise<Product[]> => {
     const response = await fetch(`${API_URL}/api/products`);
 
     if(!response.ok) {
-        throw new Error('Failes to fetch products');
+        throw new Error('Failed to fetch products');
     }
 
     return response.json() as Promise<Product[]>

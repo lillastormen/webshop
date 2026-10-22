@@ -1,6 +1,6 @@
 import { app } from "./index.js"
 
-const PORT = Number(process.env.PORT);
+const PORT = Number(process.env.PORT) || 3000;
 
 app.get('/', (req, res) => {
     res.send('testtest')
