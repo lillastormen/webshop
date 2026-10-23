@@ -27,6 +27,7 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          required
         />
       </label>
 
@@ -36,6 +37,7 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
+          required
         />
       </label>
 
