@@ -9,7 +9,7 @@ const findBrowser = () => {
     const match = /Brave Browser (\d+\.\d+\.\d+\.\d+)/.exec(result.stdout);
 
     if (!match) {
-      throw new Error("Kunde inte hitta versionen för Brave");
+      throw new Error("Could not find the version for Brave");
     }
 
     const version = match[1];
