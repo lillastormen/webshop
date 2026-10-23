@@ -1,5 +1,5 @@
 import React from "react";
-import { LoginForm } from "./Login";
+import { LoginForm } from "./Login.js";
 
 describe("Login component", () => {
   it("shall show a login form", () => {
@@ -22,7 +22,7 @@ describe("Login component", () => {
     cy.get('input[type="password"]').type("secret12345");
     cy.get('button[type="submit"]').click();
 
-    cy.get("onSubmitSpy").should("have.been.calledWith", {
+    cy.get("@onSubmitSpy").should("have.been.calledWith", {
       email: "test@test.com",
       password: "secret12345",
     });
