@@ -1,53 +1,54 @@
-import { type Product } from "./types.js";
+// import { supabase } from "../db/supabase.js";
+// import { type Product } from "./types.js";
 
-export const products: Product[] = [];
+// export const products: Product[] = [];
 
-export function clearProducts() {
-  products.length = 0;
-}
+// export function clearProducts() {
+//   products.length = 0;
+// }
 
-export function createProduct(product: Product): Product {
-  const newProduct = {
-    ...product,
-    id: Math.random().toString(36).substring(7),
-  };
+// export function createProduct(product: Product): Product {
+//   const newProduct = {
+//     ...product,
+//     id: Math.random().toString(36).substring(7),
+//   };
 
-  products.push(newProduct);
+//   products.push(newProduct);
 
-  return newProduct;
-}
+//   return newProduct;
+// }
 
-export function getProduct(): Product[] {
-  return products;
-}
+// export function getProduct(): Product[] {
+//   return products;
+// }
 
-export function updateProduct(
-  id: string,
-  updatedFields: Partial<Product>,
-): Product | undefined {
-  const productIndex = products.findIndex((p) => p.id === id);
+// export function updateProduct(
+//   id: string,
+//   updatedFields: Partial<Product>,
+// ): Product | undefined {
+//   const productIndex = products.findIndex((p) => p.id === id);
 
-  if (productIndex === -1) {
-    return undefined;
-  }
+//   if (productIndex === -1) {
+//     return undefined;
+//   }
 
-  const currentProduct = products[productIndex];
+//   const currentProduct = products[productIndex];
 
-  Object.keys(updatedFields).forEach((key) => {
-    const k = key as keyof Product;
+//   Object.keys(updatedFields).forEach((key) => {
+//     const k = key as keyof Product;
 
-    if (updatedFields[k] !== undefined) {
-      (currentProduct as any)[k] = updatedFields[k];
-    }
-  });
+//     if (updatedFields[k] !== undefined) {
+//       (currentProduct as any)[k] = updatedFields[k];
+//     }
+//   });
 
-  return currentProduct;
-}
+//   return currentProduct;
+// }
 
-export function deleteProduct(id: string): void {
-  const productIndex = products.findIndex((p) => p.id === id);
+// export function deleteProduct(id: string): void {
+//   const productIndex = products.findIndex((p) => p.id === id);
 
-  if (productIndex !== -1) {
-    products.splice(productIndex, 1);
-  }
-}
+//   if (productIndex !== -1) {
+//     products.splice(productIndex, 1);
+//   }
+// }
