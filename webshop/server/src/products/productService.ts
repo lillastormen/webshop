@@ -15,18 +15,6 @@ const productSelect = `
     categoryId:category_id
 `;
 
-export async function getProducts(): Promise<Product[]> {
-    const { data, error } = await supabase
-        .from('products')
-        .select(productSelect);
-
-        if (error) {
-            throw error;
-        }
-
-        return data;
-}
-
 export async function getProductById(id: number): Promise<Product[]> {
     const { data, error } = await supabase
         .from('products')
@@ -40,9 +28,19 @@ export async function getProductById(id: number): Promise<Product[]> {
         return data;
 }
 
-export async function createProduct(
-    product: CreateProductInput
-): Promise<Product> {
+export async function getProducts(): Promise<Product[]> {
+    const { data, error } = await supabase
+        .from('products')
+        .select(productSelect);
+
+        if (error) {
+            throw error;
+        }
+
+        return data;
+}
+
+export async function createProduct(product: CreateProductInput): Promise<Product> {
     const { data, error } = await supabase
     .from('products')
     .insert({
