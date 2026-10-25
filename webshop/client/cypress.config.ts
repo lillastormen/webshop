@@ -31,6 +31,17 @@ const findBrave = async (): Promise<Cypress.Browser | null> => {
   }
 };
 
+const ifBraveExists = async (
+  _on: Cypress.PluginEvents,
+  config: Cypress.PluginConfigOptions,
+): Promise<Cypress.PluginConfigOptions> => {
+  const brave = await findBrave();
+
+  if (brave) config.browsers.push(brave);
+
+  return config;
+};
+
 export default defineConfig({
   component: {
     devServer: {
@@ -38,12 +49,12 @@ export default defineConfig({
       bundler: "vite",
     },
 
-    async setupNodeEvents(_on, config) {
-      const brave = await findBrave();
+    setupNodeEvents: ifBraveExists,
+  },
 
-      if (brave) config.browsers.push(brave);
+  e2e: {
+    setupNodeEvents: ifBraveExists,
 
-      return config;
-    },
+    baseUrl: "http://localhost:5173",
   },
 });
