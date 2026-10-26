@@ -1,6 +1,9 @@
 import { defineConfig } from "cypress";
 import execa from "execa";
 import { existsSync } from "fs";
+import { loadEnv } from "vite";
+
+const env = loadEnv("development", process.cwd(), "");
 
 const BRAVE_PATH =
   "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser";
@@ -56,5 +59,9 @@ export default defineConfig({
     setupNodeEvents: ifBraveExists,
 
     baseUrl: "http://localhost:5173",
+  },
+
+  expose: {
+    SUPABASE_URL: env.SUPABASE_URL,
   },
 });
