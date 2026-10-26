@@ -6,7 +6,7 @@ import {
     updateProduct,
     deleteProduct
 } from "./productService.js";
-import { CreateProductInput, updateProductInput } from "./types.js";
+import { CreateProductInput, UpdateProductInput } from "./types.js";
 
 
 export async function getProductByIdController(
@@ -17,11 +17,17 @@ export async function getProductByIdController(
     const id = Number(req.params.id);
     const product = await getProductById(id);
 
+    if (!product) {
+        res.status(404).json({
+            error: 'Product not found'
+        });
+        return;
+    }
+
     res.json(product);
    } catch (error) {
-    console.error('Failed to fetch product: ', error);
-
-    res.json(500).json({
+    console.error(error);
+    res.status(500).json({
         error: 'Failed to fetch product'
     });
    }
@@ -36,14 +42,12 @@ export async function getProductsController(
 
         res.json(products);
     } catch (error) {
-        console.error('Failed to fetch products: ', error);
-
+        console.error(error);
         res.status(500).json({
             error: 'Failed to fetch products'
         });
     }
 };
-
 
 export async function createProductController(
     req: Request<{}, {}, CreateProductInput>,
@@ -54,15 +58,15 @@ export async function createProductController(
 
         res.status(201).json(product);
     } catch (error) {
-        console.log('Failed to create product: ', error);
+        console.log(error);
+        res.status(500).json({
+            error: 'Failed to create product',
+        });
     }   
-    res.status(500).json({
-        error: 'Failed to create product',
-    });
 };
 
 export async function updateProductController(
-    req: Request<{ id: string }, {}, updateProductInput>,
+    req: Request<{ id: string }, {}, UpdateProductInput>,
     res: Response
 ) {
     try {
@@ -71,8 +75,7 @@ export async function updateProductController(
 
         res.json(product)
     } catch (error) {
-        console.error('Failed to update product: ', error);
-
+        console.error( error);
         res.status(500).json({
             error: 'Failed to update product'
         })
@@ -90,10 +93,9 @@ export async function deleteProductController(
 
         res.status(204).send();
     } catch (error) {
-        console.error('Failed to delete product: ', error);
-
-        res.json(500).json({
-            error: 'Failed to delet product'
+        console.error(error);
+        res.status(500).json({
+            error: 'Failed to delete product'
         });
     }
 }

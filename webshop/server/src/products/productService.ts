@@ -1,8 +1,9 @@
+import { StdioNull } from "node:child_process";
 import { supabase } from "../db/supabase.js";
 import { type 
     Product, 
     CreateProductInput, 
-    updateProductInput
+    UpdateProductInput
 } from "./types.js";
 
 const productSelect = `
@@ -15,11 +16,12 @@ const productSelect = `
     categoryId:category_id
 `;
 
-export async function getProductById(id: number): Promise<Product[]> {
+export async function getProductById(id: number): Promise<Product | null> {
     const { data, error } = await supabase
         .from('products')
         .select(productSelect)
-        .eq('id', id);
+        .eq('id', id)
+        .maybeSingle();
 
         if (error) {
             throw error
@@ -63,7 +65,7 @@ export async function createProduct(product: CreateProductInput): Promise<Produc
 
 export async function updateProduct(
   id: number,
-  updatedFields: updateProductInput,
+  updatedFields: UpdateProductInput,
 ): Promise<Product> {
     const dbFields = {
         ...(updatedFields.name !== undefined && {

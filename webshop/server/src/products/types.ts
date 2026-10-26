@@ -10,4 +10,4 @@ export interface Product {
 
 export type CreateProductInput = Omit<Product, "id">;
 
-export type updateProductInput = Partial<CreateProductInput>
+export type UpdateProductInput = Partial<CreateProductInput>
