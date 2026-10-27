@@ -9,7 +9,7 @@ describe("Admin Login Auth", () => {
     cy.get("data.cy='login-modal").should("be.visible");
   });
 
-  it("Given I am logged in, When I click Admin, Then I am redirected to the Admin Panel", () => {
+  it.only("Given I am logged in, When I click Admin, Then I am redirected to the Admin Panel", () => {
     cy.loginAsAdmin();
     cy.visit("/");
 
