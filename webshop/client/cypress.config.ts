@@ -50,6 +50,9 @@ export default defineConfig({
     devServer: {
       framework: "react",
       bundler: "vite",
+      viteConfig: {
+        server: { port: 5174 },
+      },
     },
 
     setupNodeEvents: ifBraveExists,
@@ -62,6 +65,6 @@ export default defineConfig({
   },
 
   expose: {
-    SUPABASE_URL: env.SUPABASE_URL,
+    SUPABASE_URL: env.VITE_SUPABASE_URL,
   },
 });
