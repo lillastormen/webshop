@@ -1,6 +1,6 @@
 import { createFakeSession } from "../support/fakeSession";
 
-describe.skip("Admin Login Auth", () => {
+describe("Admin Login Auth", () => {
   it("Given I am not logged in, When I click Admin, Then the login modal opens", () => {
     cy.visit("/");
 

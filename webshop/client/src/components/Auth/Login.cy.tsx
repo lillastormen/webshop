@@ -12,7 +12,7 @@ describe("Login component", () => {
     cy.get('button[type="submit"]').should("contain", "Log in");
   });
 
-  it.skip("shall call onSubmit with the correct information", () => {
+  it("shall call onSubmit with the correct information", () => {
     const onSubmitSpy = cy.spy().as("onSubmitSpy");
 
     cy.mount(<LoginForm onSubmit={onSubmitSpy} />);
