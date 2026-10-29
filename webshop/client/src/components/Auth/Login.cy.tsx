@@ -1,7 +1,7 @@
 import { LoginForm } from "./Login.js";
 
 describe("Login component", () => {
-  it.skip("shall show a login form", () => {
+  it("shall show a login form", () => {
     cy.mount(<LoginForm />);
 
     cy.get("label").should("contain", "Email:");
