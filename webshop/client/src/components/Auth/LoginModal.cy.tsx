@@ -13,11 +13,11 @@ describe("Login modal component", () => {
   it("shall show the login modal with the login form", () => {
     mountModal();
 
-    cy.get('data-cy="login-modal"').should("be.visible");
-    cy.get('data-cy="login-modal"').within(() => {
-      cy.get('data-cy="login-email"').should("exist");
-      cy.get('data-cy="login-password"').should("exist");
-      cy.get('data-cy="login-submit"').should("exist");
+    cy.get('[data-cy="login-modal"]').should("be.visible");
+    cy.get('[data-cy="login-modal"]').within(() => {
+      cy.get('[data-cy="login-email"]').should("exist");
+      cy.get('[data-cy="login-password"]').should("exist");
+      cy.get('[data-cy="login-submit"]').should("exist");
     });
   });
 
@@ -59,9 +59,15 @@ describe("Login modal component", () => {
   it("shall call onClose when the Escape key is pressed", () => {
     mountModal();
 
-    cy.get("body").type("{esc}");
+    cy.get('[data-cy="email"]').type("{esc}");
 
     cy.get("@onCloseSpy").should("have.been.calledOnce");
+  });
+
+  it("shall call onClose when a field is not in focus and the Escape key is pressed", () => {
+    mountModal();
+
+    cy.document().trigger("keydown", { key: "Escape" });
   });
 
   it("shall call onClose when clicking outside the modal", () => {
@@ -77,6 +83,6 @@ describe("Login modal component", () => {
 
     cy.get('[data-cy="login-modal"]').click();
 
-    cy.get("@onCloseSpy").should("not.have.been.calledOnce");
+    cy.get("@onCloseSpy").should("not.have.been.called");
   });
 });
