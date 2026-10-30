@@ -1,4 +1,3 @@
-import { StdioNull } from "node:child_process";
 import { supabase } from "../db/supabase.js";
 import { type 
     Product, 
@@ -89,24 +88,24 @@ export async function updateProduct(
     };
 
     const { data, error } = await supabase
-        .from('products')
-        .update(dbFields)
-        .eq('id', id)
-        .select(productSelect)
-        .single();
+    .from('products')
+    .update(dbFields)
+    .eq('id', id)
+    .select(productSelect)
+    .single();
 
-        if (error) {
-            throw error;
-        }
+    if (error) {
+        throw error;
+    }
 
-        return data;
+    return data;
 }
 
-export async function deleteProduct(id: number): Promise<void>{
+export async function deleteProduct(id: number): Promise<void> {
     const { error } = await supabase
-        .from('products')
-        .delete()
-        .eq('id', id);
+    .from('products')
+    .delete()
+    .eq('id', id);
 
     if (error) {
         throw error;

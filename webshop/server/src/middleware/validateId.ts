@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 
-export function validateProductId(
-    req: Request<{ id: string}>,
+export function validateId(
+    req: Request<{ id: string }>,
     res: Response,
     next: NextFunction
 ) {
@@ -9,7 +9,7 @@ export function validateProductId(
 
     if(!Number.isSafeInteger(id) || id <= 0) {
         res.status(400).json({
-            error: 'Invalid product ID'
+            error: 'Invalid ID'
         });
         return;
     }

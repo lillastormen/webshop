@@ -39,7 +39,6 @@ export async function getProductsController(
 ) {
     try {
         const products = await getProducts();
-
         res.json(products);
     } catch (error) {
         console.error(error);
@@ -55,7 +54,6 @@ export async function createProductController(
 ) {
     try {
         const product = await createProduct(req.body);
-
         res.status(201).json(product);
     } catch (error) {
         console.log(error);
@@ -72,25 +70,22 @@ export async function updateProductController(
     try {
         const id = Number(req.params.id);
         const product = await updateProduct(id, req.body);
-
         res.json(product)
     } catch (error) {
-        console.error( error);
+        console.error(error);
         res.status(500).json({
             error: 'Failed to update product'
-        })
+        });
     }
 }
 
 export async function deleteProductController(
-    req: Request<{ id:string }>,
+    req: Request<{ id: string }>,
     res: Response
 ) {
     try {
         const id = Number(req.params.id);
-
         await deleteProduct(id);
-
         res.status(204).send();
     } catch (error) {
         console.error(error);

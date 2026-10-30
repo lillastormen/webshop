@@ -6,8 +6,8 @@ export interface Product {
   stock: number;
   imageUrl: string;
   categoryId: number;
-}
+};
 
 export type CreateProductInput = Omit<Product, "id">;
 
-export type UpdateProductInput = Partial<CreateProductInput>
+export type UpdateProductInput = Partial<CreateProductInput>;

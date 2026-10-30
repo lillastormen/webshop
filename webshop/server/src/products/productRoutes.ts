@@ -6,12 +6,12 @@ import {
     getProductsController, 
     updateProductController
 } from "./productController.js";
-import { validateProductId } from "../middleware/validateProductId.js";
+import { validateId } from "../middleware/validateId.js";
 
 export const productRouter = Router();
 
-productRouter.get('/:id', validateProductId, getProductByIdController)
+productRouter.get('/:id', validateId, getProductByIdController)
 productRouter.get('/', getProductsController);
 productRouter.post('/', createProductController);
-productRouter.patch('/:id', validateProductId, updateProductController);
-productRouter.delete('/:id', validateProductId, deleteProductController);
+productRouter.patch('/:id', validateId, updateProductController);
+productRouter.delete('/:id', validateId, deleteProductController);
