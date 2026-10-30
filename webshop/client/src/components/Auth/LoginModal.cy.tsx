@@ -56,10 +56,10 @@ describe("Login modal component", () => {
     cy.get("@onCloseSpy").should("have.been.calledOnce");
   });
 
-  it("shall call onClose when the Escape key is pressed", () => {
+  it("shall call onClose when a field is in focus the Escape key is pressed", () => {
     mountModal();
 
-    cy.get('[data-cy="email"]').type("{esc}");
+    cy.get('[data-cy="login-email"]').type("{esc}");
 
     cy.get("@onCloseSpy").should("have.been.calledOnce");
   });
