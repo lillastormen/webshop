@@ -1,21 +1,16 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 import ProductsPage from "./pages/ProductsPage";
+import { Header } from "./components/Header";
 
 function App() {
   return (
     <BrowserRouter>
-      <nav>
-        <Link to="/">Shop</Link>
-        <Link data-cy="admin-link" to="/admin">
-          Admin
-        </Link>
-      </nav>
-
+      <Header />
       <Routes>
         <Route path="/" element={<ProductsPage />} />
         <Route
           path="/admin"
-          element={<h1 data-cy="admin-panel">Admin Panel</h1>}
+          element={<h1 data-cy="admin-panel">Admin panel</h1>}
         />
       </Routes>
     </BrowserRouter>

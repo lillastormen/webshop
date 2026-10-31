@@ -9,10 +9,14 @@ const getSupabaseStorageKey = (): string => {
 };
 
 Cypress.Commands.add("loginAsAdmin", () => {
-  window.localStorage.setItem(
-    getSupabaseStorageKey(),
-    JSON.stringify(createFakeSession),
-  );
+  cy.visit("/", {
+    onBeforeLoad(win) {
+      win.localStorage.setItem(
+        getSupabaseStorageKey(),
+        JSON.stringify(createFakeSession()),
+      );
+    },
+  });
 });
 
 declare global {
