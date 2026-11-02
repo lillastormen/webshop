@@ -6,7 +6,7 @@ import {
     updateProduct,
     deleteProduct
 } from "./productService.js";
-import { CreateProductInput, UpdateProductInput } from "./types.js";
+import type { CreateProductInput, UpdateProductInput } from "./types.js";
 
 
 export async function getProductByIdController(

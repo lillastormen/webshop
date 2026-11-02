@@ -1,4 +1,4 @@
-import { type Response } from 'express';
+import type { Response } from 'express';
 
 export function handleDatabaseError(
     error: unknown,
@@ -17,6 +17,6 @@ export function handleDatabaseError(
             error: message
         });
     }
-    
+
     return false;
 }

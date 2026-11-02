@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import { createCategory, deleteCategory, getCategories, getCategoryById, updateCategory } from "./categoryService.js";
-import { type CreateCategoryInput, UpdateCategoryInput } from "./types.js";
+import type { CreateCategoryInput, UpdateCategoryInput } from "./types.js";
 import { handleDatabaseError } from "../utils/handleDatabaseError.js";
 
 export async function getCategoryByIdController(
