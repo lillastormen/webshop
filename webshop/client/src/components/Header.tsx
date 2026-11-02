@@ -1,11 +1,15 @@
 import { useState, type MouseEvent } from "react";
 import { Link, useNavigate } from "react-router";
 import { supabase } from "../services/supabase";
+import { isAuthApiError } from "@supabase/supabase-js";
 import { LoginModal } from "./Auth/LoginModal";
 import type { LoginData } from "./Auth/Login";
 
+const GENERIC_ERROR = "Something went wrong. Please try again.";
+
 export function Header() {
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
+  const [loginError, setLoginError] = useState<string>();
   const navigate = useNavigate();
 
   async function handleIsAdminLoggedIn(e: MouseEvent<HTMLAnchorElement>) {
@@ -20,7 +24,34 @@ export function Header() {
     }
   }
 
-  function handleLogin(_data: LoginData) {}
+  async function handleLogin({ email, password }: LoginData) {
+    setLoginError(undefined);
+
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+
+      if (error) {
+        const isWrongCredentials =
+          isAuthApiError(error) && error.status === 400;
+
+        setLoginError(isWrongCredentials ? error.message : GENERIC_ERROR);
+        return;
+      }
+
+      setIsAdminModalOpen(false);
+      navigate("/admin");
+    } catch {
+      setLoginError(GENERIC_ERROR);
+    }
+  }
+
+  function handleCloseModal() {
+    setIsAdminModalOpen(false);
+    setLoginError(undefined);
+  }
 
   return (
     <>
@@ -35,7 +66,8 @@ export function Header() {
         <LoginModal
           data-cy="login-modal"
           onSubmit={handleLogin}
-          onClose={() => setIsAdminModalOpen(false)}
+          onClose={handleCloseModal}
+          error={loginError}
         />
       )}
     </>
