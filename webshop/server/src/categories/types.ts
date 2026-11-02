@@ -5,4 +5,4 @@ export interface Category {
 
 export type CreateCategoryInput = Omit<Category, "id">;
 
-export type UpdateCateogryInput = Partial<CreateCategoryInput>;
+export type UpdateCategoryInput = Partial<CreateCategoryInput>;

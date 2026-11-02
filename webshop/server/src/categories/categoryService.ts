@@ -1,10 +1,5 @@
-import { asyncWrapProviders } from "node:async_hooks";
 import { supabase } from "../db/supabase.js";
-import { type 
-    Category,
-    CreateCategoryInput,
-    UpdateCateogryInput
-} from "./types.js";
+import { type Category, CreateCategoryInput, UpdateCategoryInput} from "./types.js";
 
 const categorySelect = `
     id,
@@ -54,13 +49,13 @@ export async function createCategory(category: CreateCategoryInput): Promise<Cat
     return data;
 }
 
-export async function updateCategory(id: number, updateInput: UpdateCateogryInput): Promise<Category | null> {
+export async function updateCategory(id: number, updateInput: UpdateCategoryInput): Promise<Category | null> {
     const { data, error } = await supabase
     .from('categories')
     .update({ name: updateInput.name})
     .eq('id', id)
     .select(categorySelect)
-    .single();
+    .maybeSingle();
 
     if (error) {
         throw error

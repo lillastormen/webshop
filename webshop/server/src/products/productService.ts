@@ -65,7 +65,7 @@ export async function createProduct(product: CreateProductInput): Promise<Produc
 export async function updateProduct(
   id: number,
   updatedFields: UpdateProductInput,
-): Promise<Product> {
+): Promise<Product | null > {
     const dbFields = {
         ...(updatedFields.name !== undefined && {
             name: updatedFields.name
@@ -92,7 +92,7 @@ export async function updateProduct(
     .update(dbFields)
     .eq('id', id)
     .select(productSelect)
-    .single();
+    .maybeSingle();
 
     if (error) {
         throw error;
