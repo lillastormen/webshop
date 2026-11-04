@@ -1,5 +1,5 @@
 import type { Product } from '../../types/Product';
-import ProductCard from './ProductCard';
+import ProductCard from './ProductCard.tsx';
 
 describe('ProductCard', () => {
     const product: Product = {
@@ -22,7 +22,7 @@ describe('ProductCard', () => {
     it('shows when a product is out of stock', () => {
         cy.mount(<ProductCard product={{ ...product, stock: 0 }}/>)
 
-        cy.contains('Sold out').should('be.visible');
+        cy.contains('Out of stock').should('be.visible');
     });
 
     it('displays the product image', () => {
