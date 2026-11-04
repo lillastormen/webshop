@@ -31,4 +31,11 @@ describe('ProductCard', () => {
         cy.get('img')
             .should('have.attr', 'src', product.imageUrl);
     });
+
+    it('links to the correct product page', () => {
+        cy.mount(<ProductCard product={product} />)
+
+        cy.get(`[data-cy="product-link"]`)
+            .should('have.attr', 'href', `/products/${product.id}`)
+    })
 })

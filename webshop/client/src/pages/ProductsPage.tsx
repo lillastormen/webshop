@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../types/Product";
 import { getProducts } from "../services/productService";
+import ProductCard from "../components/ProductCard/ProductCard.tsx";
+import './ProductsPage.css'
 
 export default function ProductsPage() {
     const [products, setProducts] = useState<Product[]>([]);
@@ -27,24 +29,10 @@ export default function ProductsPage() {
      if (error) return <p role="alert">{error}</p>
 
      return (
-        <main>
-            <h1>Products</h1>
-
-            <table>
-                {products.map((product) => (
-                    <tbody>
-                        <tr key={product.id}>
-                            <td>{product.name}</td>
-                            <td>{product.price.toFixed(2)} SEK</td>
-                            <td>
-                                {product.stock > 0
-                                    ? `${product.stock} in stock`
-                                    : 'Out of stock'}
-                            </td>
-                        </tr>
-                    </tbody>
-                ))}
-            </table>
-        </main>
+        <div className="product-grid">
+            {products.map((product) => (
+                <ProductCard key={product.id} product={product} />
+            ))}
+        </div>
      )
 }
