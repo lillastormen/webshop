@@ -1,3 +1,4 @@
+import { MemoryRouter } from 'react-router';
 import type { Product } from '../../types/Product';
 import ProductCard from './ProductCard.tsx';
 
@@ -12,30 +13,38 @@ describe('ProductCard', () => {
         categoryId: 1
     };
 
+    const mountProductCard = (product: Product) => {
+        cy.mount(
+            <MemoryRouter>
+                <ProductCard product={product} />
+            </MemoryRouter>
+        )
+    }
+
     it('displays product name and price', () => {
-        cy.mount(<ProductCard product={product} />)
+        mountProductCard(product)
 
         cy.contains('T-shirt').should('be.visible');
         cy.contains('199').should('be.visible')
     });
 
     it('shows when a product is out of stock', () => {
-        cy.mount(<ProductCard product={{ ...product, stock: 0 }}/>)
+        mountProductCard({ ...product, stock: 0 });
 
         cy.contains('Out of stock').should('be.visible');
     });
 
     it('displays the product image', () => {
-        cy.mount(<ProductCard product={product} />);
+        mountProductCard(product);
 
         cy.get('img')
             .should('have.attr', 'src', product.imageUrl);
     });
 
     it('links to the correct product page', () => {
-        cy.mount(<ProductCard product={product} />)
+        mountProductCard(product);
 
-        cy.get(`[data-cy="product-link"]`)
+        cy.get('[data-cy="product-link"]')
             .should('have.attr', 'href', `/products/${product.id}`)
     })
 })
