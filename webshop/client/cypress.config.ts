@@ -1,6 +1,9 @@
 import { defineConfig } from "cypress";
 import execa from "execa";
 import { existsSync } from "fs";
+import { loadEnv } from "vite";
+
+const env = loadEnv("development", process.cwd(), "");
 
 const BRAVE_PATH =
   "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser";
@@ -31,20 +34,38 @@ const findBrave = async (): Promise<Cypress.Browser | null> => {
   }
 };
 
+const ifBraveExists = async (
+  _on: Cypress.PluginEvents,
+  config: Cypress.PluginConfigOptions,
+): Promise<Cypress.PluginConfigOptions> => {
+  const brave = await findBrave();
+
+  if (brave) config.browsers.push(brave);
+
+  return config;
+};
+
 export default defineConfig({
   component: {
     devServer: {
       framework: "react",
       bundler: "vite",
+      viteConfig: {
+        server: { port: 5174 },
+      },
     },
 
-    async setupNodeEvents(_on, config) {
-      const brave = await findBrave();
+    setupNodeEvents: ifBraveExists,
+  },
 
-      if (brave) config.browsers.push(brave);
+  e2e: {
+    setupNodeEvents: ifBraveExists,
 
-      return config;
-    },
+    baseUrl: "http://localhost:5173",
+  },
+
+  expose: {
+    SUPABASE_URL: env.VITE_SUPABASE_URL,
   },
 
   e2e: {

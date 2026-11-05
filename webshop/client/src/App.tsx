@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router";
+import { BrowserRouter, Routes, Route } from "react-router";
 import ProductsPage from "./pages/ProductsPage";
+import { Header } from "./components/Header";
 
 function App() {
   return (
@@ -15,7 +16,7 @@ function App() {
         <Route path="/admin" element={<h1>Admin Panel</h1>} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
 export default App;

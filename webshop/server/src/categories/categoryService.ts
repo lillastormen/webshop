@@ -1,5 +1,5 @@
 import { supabase } from "../db/supabase.js";
-import { type Category, CreateCategoryInput, UpdateCategoryInput} from "./types.js";
+import type { Category, CreateCategoryInput, UpdateCategoryInput} from "./types.js";
 
 const categorySelect = `
     id,
