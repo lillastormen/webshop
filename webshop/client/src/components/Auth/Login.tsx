@@ -14,6 +14,10 @@ const messagesForRequired: Record<LoginField, string> = {
   password: "Password is required",
 };
 
+function getFieldError(field: LoginField, value: string): string | undefined {
+  return value.trim() === "" ? messagesForRequired[field] : undefined;
+}
+
 type LoginFormProps = {
   onSubmit?: (data: LoginData) => void;
 };
@@ -64,16 +68,26 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
   }
 
   function handleBlur(field: LoginField) {
-    const isFieldEmpty = values[field].trim() === "";
-
     setErrors((prev) => ({
       ...prev,
-      [field]: isFieldEmpty ? messagesForRequired[field] : undefined,
+      [field]: getFieldError(field, values[field]),
     }));
   }
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
+
+    const newFieldErrors: FieldErrors = {};
+
+    (Object.keys(values) as LoginField[]).forEach((field) => {
+      newFieldErrors[field] = getFieldError(field, values[field]);
+    });
+
+    setErrors(newFieldErrors);
+
+    const fieldHasErrors = Object.values(newFieldErrors).some(Boolean);
+
+    if (fieldHasErrors) return;
 
     onSubmit?.(values);
   }
