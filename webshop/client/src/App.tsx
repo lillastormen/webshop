@@ -5,12 +5,13 @@ function App() {
   return (
     <BrowserRouter>
       <nav>
-        <Link to ="/">Shop</Link>
+        <Link to ="/products">Shop</Link>
         <Link to="/admin">Admin</Link>
       </nav>
 
       <Routes>
-        <Route path="/" element={<ProductsPage />} />
+        <Route path="/products" element={<ProductsPage />} />
+     
         <Route path="/admin" element={<h1>Admin Panel</h1>} />
       </Routes>
     </BrowserRouter>

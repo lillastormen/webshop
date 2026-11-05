@@ -46,4 +46,17 @@ export default defineConfig({
       return config;
     },
   },
+
+  e2e: {
+    baseUrl: "http://localhost:5173",
+    specPattern: "cypress/e2e/**/*.cy.ts",
+
+    async setupNodeEvents(_on, config) {
+      const brave = await findBrave();
+
+      if (brave) config.browsers.push(brave);
+
+      return config;
+    }
+  }
 });
