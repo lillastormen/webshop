@@ -1,7 +1,7 @@
 import { LoginForm } from "./Login.js";
 
 describe("Login component", () => {
-  it.skip("shall show a login form", () => {
+  it("shall show a login form", () => {
     cy.mount(<LoginForm />);
 
     cy.get("label").should("contain", "Email:");
@@ -57,5 +57,21 @@ describe("Login component", () => {
       cy.get(`[data-cy="login-${fieldName}"]`).type("something").blur();
       cy.get(`[data-cy="login-${fieldName}-error"]`).should("not.exist");
     });
+  });
+
+  it("shall show required messages and not call onSubmit when submitting an empty form", () => {
+    const onSubmitSpy = cy.spy().as("onSubmitSpy");
+
+    cy.mount(<LoginForm onSubmit={onSubmitSpy} />);
+
+    cy.get('[data-cy="login-submit"]').click();
+
+    formFields.forEach(({ fieldName, message }) => {
+      cy.get(`[data-cy="login-${fieldName}-error"]`)
+        .should("be.visible")
+        .and("contain", message);
+    });
+
+    cy.get("@onSubmitSpy").should("not.have.been.called");
   });
 });
