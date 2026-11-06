@@ -1,5 +1,5 @@
 import { supabase } from "../db/supabase.js";
-import { type 
+import type { 
     Product, 
     CreateProductInput, 
     UpdateProductInput
