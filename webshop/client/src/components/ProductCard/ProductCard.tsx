@@ -10,17 +10,13 @@ export default function ProductCard({ product }: ProductCardProps) {
         <article className="product-card">
             
                 <div className="product-card-img-wrapper">
-                    
                     <img 
                         className="product-card-image"
                         src={product.imageUrl}
                         alt={product.name}
                     />
-                    
-                    
                 </div>
            
-
             <div className="product-card-content">
                 <Link
                     to={`/products/${product.id}`}

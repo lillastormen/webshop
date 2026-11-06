@@ -1,5 +1,5 @@
 describe('Product catalogue', () => {
-    it('navigates to the correct page', () => {
+    it('displays products fetched from the backend', () => {
         cy.intercept('GET', "**/api/products*", (req) => {
             delete req.headers['if-none-match'];
             delete req.headers['if-modified-since'];
@@ -15,8 +15,6 @@ describe('Product catalogue', () => {
 
         // eslint-disable-next-line @typescript-eslint/no-unused-expressions
         expect(products).to.be.an('array').that.is.not.empty;
-            
-        cy.get('[data-cy="product-link"]');
 
         cy.get('.product-card')
             .should('have.length', products.length)

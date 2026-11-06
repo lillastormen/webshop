@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import type { Product } from "../types/Product";
-import { getProducts } from "../services/productService";
-import ProductCard from "../components/ProductCard/ProductCard.tsx";
+import type { Product } from "../../types/Product.ts";
+import { getProducts } from "../../services/productService.ts";
+import ProductCard from "../../components/ProductCard/ProductCard.tsx";
 import './ProductsPage.css'
 
 export default function ProductsPage() {
@@ -29,10 +29,13 @@ export default function ProductsPage() {
      if (error) return <p role="alert">{error}</p>
 
      return (
+        <>
+        <h1>Webshop</h1>
         <div className="product-grid">
             {products.map((product) => (
                 <ProductCard key={product.id} product={product} />
             ))}
         </div>
+        </>
      )
 }
