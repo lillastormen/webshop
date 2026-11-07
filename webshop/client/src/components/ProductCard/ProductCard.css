@@ -24,6 +24,6 @@
     flex: 1;
     flex-direction: column;
     gap: 0.5rem;
-    pad: 1rem;
+    padding: 1rem;
     color: #3f3a3a;
 }
