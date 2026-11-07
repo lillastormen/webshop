@@ -7,6 +7,7 @@ import {
     deleteProduct
 } from "./productService.js";
 import type { CreateProductInput, UpdateProductInput } from "./types.js";
+import { handleDatabaseError } from "../utils/handleDatabaseError.js";
 
 
 export async function getProductByIdController(
@@ -56,7 +57,7 @@ export async function createProductController(
         const product = await createProduct(req.body);
         res.status(201).json(product);
     } catch (error) {
-        console.log(error);
+        console.error(error);
         res.status(500).json({
             error: 'Failed to create product',
         });
@@ -70,8 +71,26 @@ export async function updateProductController(
     try {
         const id = Number(req.params.id);
         const product = await updateProduct(id, req.body);
-        res.json(product)
+
+        if (!product) {
+            res.status(404).json({
+                error: 'Product not found'
+            });
+            return;
+        }
+
+        res.json(product);
     } catch (error) {
+        if (handleDatabaseError(
+                error,
+                res,
+                '23503',
+                409,
+                'Selected category does not exist'
+            )
+        ) {
+            return;
+        }
         console.error(error);
         res.status(500).json({
             error: 'Failed to update product'

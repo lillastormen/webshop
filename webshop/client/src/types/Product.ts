@@ -7,3 +7,7 @@ export interface Product {
     imageUrl: string,
     categoryId: number
 }
+
+export interface ProductCardProps {
+    product: Product
+}
