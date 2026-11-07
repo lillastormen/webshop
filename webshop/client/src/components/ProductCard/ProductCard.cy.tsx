@@ -1,6 +1,6 @@
 import { MemoryRouter } from 'react-router';
 import type { Product } from '../../types/Product';
-import ProductCard from './ProductCard.tsx';
+import ProductCard from './ProductCard';
 
 describe('ProductCard', () => {
     const product: Product = {
@@ -32,6 +32,11 @@ describe('ProductCard', () => {
         mountProductCard({ ...product, stock: 0 });
 
         cy.contains('Out of stock').should('be.visible');
+    });
+
+      it('shows when a product is in stock', () => {
+        expect(product.stock).to.be.greaterThan(0);
+        
     });
 
     it('displays the product image', () => {

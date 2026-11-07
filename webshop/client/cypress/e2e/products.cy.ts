@@ -9,14 +9,14 @@ describe('Product catalogue', () => {
 
         cy.wait("@getProducts").then(({ response }) => {
             expect(response?.statusCode).to.eq(200);
-       
         
         const products = response?.body;
 
-        // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-        expect(products).to.be.an('array').that.is.not.empty;
+        expect(products)
+            .to.be.an('array')
+            .and.have.length.greaterThan(0);
 
-        cy.get('.product-card')
+        cy.get('[data-cy="product-link"]')
             .should('have.length', products.length)
             .should('contain.text', products[0].name)
         });
