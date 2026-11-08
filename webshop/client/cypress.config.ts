@@ -81,8 +81,6 @@ export default defineConfig({
     setupNodeEvents: setupE2eNodeEvents,
 
     baseUrl: "http://localhost:5173",
-    specPattern: "cypress/e2e/**/*.cy.ts",
-    setupNodeEvents: ifBraveExists,
   },
   
   expose: {
