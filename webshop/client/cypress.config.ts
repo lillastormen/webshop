@@ -2,6 +2,9 @@ import { defineConfig } from "cypress";
 import execa from "execa";
 import { existsSync } from "fs";
 import { loadEnv } from "vite";
+import { addCucumberPreprocessorPlugin } from "@badeball/cypress-cucumber-preprocessor";
+import { createEsbuildPlugin } from "@badeball/cypress-cucumber-preprocessor/esbuild";
+import createBundler from "@bahmutov/cypress-esbuild-preprocessor";
 
 const env = loadEnv("development", process.cwd(), "");
 
@@ -45,6 +48,20 @@ const ifBraveExists = async (
   return config;
 };
 
+const setupE2eNodeEvents = async (
+  on: Cypress.PluginEvents,
+  config: Cypress.PluginConfigOptions,
+): Promise<Cypress.PluginConfigOptions> => {
+  await addCucumberPreprocessorPlugin(on, config);
+
+  on(
+    "file:preprocessor",
+    createBundler({ plugins: [createEsbuildPlugin(config)] }),
+  );
+
+  return ifBraveExists(on, config);
+};
+
 export default defineConfig({
   component: {
     devServer: {
@@ -59,6 +76,10 @@ export default defineConfig({
   },
 
   e2e: {
+    specPattern: ["cypress/e2e/**/*.cy.ts", "cypress/e2e/**/*.feature"],
+
+    setupNodeEvents: setupE2eNodeEvents,
+
     baseUrl: "http://localhost:5173",
     specPattern: "cypress/e2e/**/*.cy.ts",
     setupNodeEvents: ifBraveExists,
