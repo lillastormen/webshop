@@ -1,0 +1,56 @@
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
+import type { Product } from "../../types/Product";
+import { getProductById } from "../../services/productService";
+import ProductCard from "../../components/ProductCard/ProductCard";
+
+export default function ProductPage() {
+    const { id } = useParams<{ id: string }>();
+
+    const [product, setProduct] = useState<Product | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const loadProduct = async () => {
+            const productId = Number(id);
+
+            if (!Number.isSafeInteger(productId) || productId <= 0) {
+                setError('Invalid product ID');
+                setLoading(false);
+                return;
+            }
+
+            setLoading(true);
+            setError(null);
+            setProduct(null);
+
+            try {
+                const data = await getProductById(productId);
+                setProduct(data);
+            } catch (error) {
+                console.error('Failed to fetch product: ', error);
+                setError('Could not load products');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        void loadProduct();
+    }, [id]);
+
+    if (loading) return <p>Loading product...</p>;
+    if (error) return <p>{error}</p>;
+    if (!product) return <p>Product not found</p>;
+
+    return (
+        <main className='product-page'>
+            <Link to="/products">Back to products</Link>
+
+            <div className='product-details'>
+                <ProductCard product={product}/>
+                <p>{product.description}</p>
+            </div>
+        </main>
+    );
+}
