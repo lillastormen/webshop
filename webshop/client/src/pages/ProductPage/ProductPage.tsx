@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import type { Product } from "../../types/Product";
 import { getProductById } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
+import './ProductPage.css'
 
 export default function ProductPage() {
     const { id } = useParams<{ id: string }>();
@@ -48,8 +49,7 @@ export default function ProductPage() {
             <Link to="/products">Back to products</Link>
 
             <div className='product-details'>
-                <ProductCard product={product}/>
-                <p>{product.description}</p>
+                <ProductCard product={product} showDescription/>
             </div>
         </main>
     );
