@@ -87,13 +87,14 @@ export default defineConfig({
   },
 
   e2e: {
-    specPattern: ["cypress/e2e/**/*.cy.ts", "cypress/e2e/**/*.feature"],
+    specPattern: [
+      "cypress/e2e/**/*.cy.ts", 
+      "cypress/e2e/**/*.feature"
+    ],
 
     setupNodeEvents: setupE2eNodeEvents,
 
     baseUrl: "http://localhost:5173",
-    specPattern: "cypress/e2e/**/*.cy.ts",
-    setupNodeEvents: ifBraveExists,
   },
   
   expose: {

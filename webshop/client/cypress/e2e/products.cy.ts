@@ -18,7 +18,7 @@ describe('Product catalogue', () => {
 
         cy.get('[data-cy="product-link"]')
             .should('have.length', products.length)
-            .should('contain.text', products[0].name)
+            .should('contain.text', products[0].name);  
         });
     });
 });
