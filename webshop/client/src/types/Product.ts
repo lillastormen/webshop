@@ -10,4 +10,5 @@ export interface Product {
 
 export interface ProductCardProps {
     product: Product
+    showDescription?: boolean
 }

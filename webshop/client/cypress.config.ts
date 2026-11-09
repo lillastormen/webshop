@@ -87,7 +87,10 @@ export default defineConfig({
   },
 
   e2e: {
-    specPattern: ["cypress/e2e/**/*.cy.ts", "cypress/e2e/**/*.feature"],
+    specPattern: [
+      "cypress/e2e/**/*.cy.ts", 
+      "cypress/e2e/**/*.feature"
+    ],
 
     setupNodeEvents: setupE2eNodeEvents,
 
