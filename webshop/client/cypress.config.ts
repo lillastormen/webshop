@@ -5,6 +5,7 @@ import { loadEnv } from "vite";
 import { addCucumberPreprocessorPlugin } from "@badeball/cypress-cucumber-preprocessor";
 import { createEsbuildPlugin } from "@badeball/cypress-cucumber-preprocessor/esbuild";
 import createBundler from "@bahmutov/cypress-esbuild-preprocessor";
+import codeCoverageTask from "@cypress/code-coverage/task";
 
 const env = loadEnv("development", process.cwd(), "");
 
@@ -48,6 +49,14 @@ const ifBraveExists = async (
   return config;
 };
 
+const setupComponentNodeEvents = async (
+  on: Cypress.PluginEvents,
+  config: Cypress.PluginConfigOptions,
+): Promise<Cypress.PluginConfigOptions> => {
+  codeCoverageTask(on, config);
+  return ifBraveExists(on, config);
+};
+
 const setupE2eNodeEvents = async (
   on: Cypress.PluginEvents,
   config: Cypress.PluginConfigOptions,
@@ -58,6 +67,8 @@ const setupE2eNodeEvents = async (
     "file:preprocessor",
     createBundler({ plugins: [createEsbuildPlugin(config)] }),
   );
+
+  codeCoverageTask(on, config);
 
   return ifBraveExists(on, config);
 };
@@ -72,7 +83,7 @@ export default defineConfig({
       },
     },
 
-    setupNodeEvents: ifBraveExists,
+    setupNodeEvents: setupComponentNodeEvents,
   },
 
   e2e: {
