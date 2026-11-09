@@ -11,6 +11,18 @@ const fillInFormAndSubmit = (email: string, password: string) => {
 
 Given("I am not logged in", () => {
   cy.clearLocalStorage();
+
+  When("I go directly to the Admin Panel", () => {
+    cy.visit("/admin");
+  });
+
+  Then("I am sent back to the shop page", () => {
+    cy.location("pathname").should("eq", "/");
+  });
+
+  Then("I do not see the Admin Panel", () => {
+    cy.get('[data-cy="admin-panel"]').should("not.exist");
+  });
 });
 
 Given("I am logged in", () => {
