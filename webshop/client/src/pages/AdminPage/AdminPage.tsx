@@ -8,6 +8,7 @@ import {
 import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
+import { useProducts } from "../../helpers/useProducts";
 
 
 const emptyForm: CreateProductInput = {
@@ -20,29 +21,10 @@ const emptyForm: CreateProductInput = {
 };
 
 export default function AdminPage() {
-    const [products, setProducts] = useState<Product[]>([]);
     const [form, setForm] = useState<CreateProductInput>(emptyForm);
-    const [error, setError] = useState<string | null>(null);
-    const [loading, setLoading] = useState(true);
     const [editingId, setEditingId] = useState<number | null>(null);
 
-   
-    const loadProducts = useCallback(async () => {
-        try {
-            const data = await getProducts();
-            setProducts(data);
-            setError(null);
-        } catch {
-            setError('Could not load products');
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        void loadProducts();
-    }, [loadProducts]);
+    const { products, loading, error, setError, loadProducts } = useProducts();
 
     const handleEditProduct = (product: Product) => {
         setEditingId(product.id);
@@ -142,7 +124,7 @@ export default function AdminPage() {
                     </div>
                 </div>
 
-                    <div className="add-product-container">
+                <div className="add-product-container">
                     <h3>{editingId === null ? 'Add new product' : 'Edit product'}</h3>
 
                     <form className="admin-form" onSubmit={saveEditedProduct}>
