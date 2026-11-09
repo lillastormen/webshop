@@ -54,31 +54,36 @@ export default function ProductsPage() {
      return (
         <>
             <h1>Webshop</h1>
-            <select
-                id="category-filter"
-                data-cy="category-filter"
-                value={selectedCategory ?? ''}
-                onChange={(event) => {
-                    const value = event.target.value;
 
-                    setSelectedCategory(value === '' ? null : Number(value));
-                }}
-            >
-                <option value=''>All categories</option>
+            <div className="products-page-container">
 
-                {categories.map((category) => (
-                    <option key={category.id} value={category.id}>
-                        {category.name}
-                    </option>
-                ))}
-            </select>
-            <div className="product-grid">
-                {filteredProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} />
-                ))}
-                {filteredProducts.length === 0 && (
-                    <p data-cy='no-products'>No products found in this category.</p>
-                )}
+                <label htmlFor="category-filter">Category</label>
+                <select
+                    id="category-filter"
+                    data-cy="category-filter"
+                    value={selectedCategory ?? ''}
+                    onChange={(event) => {
+                        const value = event.target.value;
+
+                        setSelectedCategory(value === '' ? null : Number(value));
+                    }}
+                >
+                    <option value=''>All categories</option>
+
+                    {categories.map((category) => (
+                        <option key={category.id} value={category.id}>
+                            {category.name}
+                        </option>
+                    ))}
+                </select>
+                <div className="product-grid">
+                    {filteredProducts.map((product) => (
+                        <ProductCard key={product.id} product={product} />
+                    ))}
+                    {filteredProducts.length === 0 && (
+                        <p data-cy='no-products'>No products found in this category.</p>
+                    )}
+                </div>
             </div>
         </>
      )
