@@ -10,5 +10,9 @@ export interface Product {
 
 export interface ProductCardProps {
     product: Product
-    showDescription?: boolean
+    showDescription?: boolean,
 }
+
+export type CreateProductInput = Omit<Product, "id">;
+
+export type UpdateProductInput = Partial<CreateProductInput>;

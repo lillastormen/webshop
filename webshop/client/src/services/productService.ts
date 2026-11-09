@@ -1,4 +1,4 @@
-import type { Product } from "../types/Product";
+import type { CreateProductInput, Product, UpdateProductInput } from "../types/Product";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -20,4 +20,56 @@ export async function getProducts(): Promise<Product[]> {
     }
 
     return response.json();
+}
+
+export async function createProduct(
+    product: CreateProductInput
+): Promise<Product> {
+    const response = await fetch(`${API_URL}/api/products`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(product)
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to create product');
+    }
+
+    return response.json();
+}
+
+export async function updateProduct(
+    id: number,
+    product: UpdateProductInput
+): Promise<Product> {
+    const response = await fetch(`${API_URL}/api/products/${id}`, {
+        method: 'PATCH',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(product)
+    });
+
+    if (!response.ok) {
+        throw new Error('Failed to update product');
+    }
+
+    return response.json();
+}
+
+export async function deleteProduct(
+    id: number
+): Promise<void> {
+    const response = await fetch(`${API_URL}/api/products/${id}`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'aplication/json'
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error ('Failed to delete product');
+    }
 }
