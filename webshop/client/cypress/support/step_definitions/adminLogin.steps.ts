@@ -11,18 +11,6 @@ const fillInFormAndSubmit = (email: string, password: string) => {
 
 Given("I am not logged in", () => {
   cy.clearLocalStorage();
-
-  When("I go directly to the Admin Panel", () => {
-    cy.visit("/admin");
-  });
-
-  Then("I am sent back to the shop page", () => {
-    cy.location("pathname").should("eq", "/");
-  });
-
-  Then("I do not see the Admin Panel", () => {
-    cy.get('[data-cy="admin-panel"]').should("not.exist");
-  });
 });
 
 Given("I am logged in", () => {
@@ -78,6 +66,10 @@ When("I leave the {word} field empty", (field: string) => {
   cy.get(`[data-cy="login-${field}"]`).focus().blur();
 });
 
+When("I go directly to the Admin Panel", () => {
+  cy.visit("/admin");
+});
+
 Then("I see the login modal", () => {
   cy.get('[data-cy="login-modal"]').should("be.visible");
 });
@@ -106,3 +98,11 @@ Then(
     cy.get('[data-cy="login-modal"]').should("be.visible");
   },
 );
+
+Then("I am sent back to the shop page", () => {
+  cy.location("pathname").should("eq", "/");
+});
+
+Then("I do not see the Admin Panel", () => {
+  cy.get('[data-cy="admin-panel"]').should("not.exist");
+});
