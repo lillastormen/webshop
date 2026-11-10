@@ -3,13 +3,14 @@ import type { Category } from "../../types/Category";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import './ProductsPage.css'
 import { getCategories } from "../../services/categoryService";
-import { useProducts } from "../../helpers/useProducts";
+import { useProducts } from "../../hooks/useProducts";
 
 export default function ProductsPage() {
     const [categories, setCategories] = useState<Category[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
-     const { products, loading, error } = useProducts();
+    const { products, loading, error } = useProducts();
+     
      useEffect(() => {
         const loadCategories = async () => {
             try {

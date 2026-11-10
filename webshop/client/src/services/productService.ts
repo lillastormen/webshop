@@ -1,4 +1,5 @@
 import type { CreateProductInput, Product, UpdateProductInput } from "../types/Product";
+import { getAuthHeaders } from "./authHeaders";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -28,6 +29,7 @@ export async function createProduct(
     const response = await fetch(`${API_URL}/api/products`, {
         method: 'POST',
         headers: {
+            ...await getAuthHeaders(),
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(product)
@@ -47,6 +49,7 @@ export async function updateProduct(
     const response = await fetch(`${API_URL}/api/products/${id}`, {
         method: 'PATCH',
         headers: {
+             ...await getAuthHeaders(),
             'Content-Type': 'application/json'
         },
         body: JSON.stringify(product)
@@ -64,9 +67,7 @@ export async function deleteProduct(
 ): Promise<void> {
     const response = await fetch(`${API_URL}/api/products/${id}`, {
         method: 'DELETE',
-        headers: {
-            'Content-Type': 'aplication/json'
-        }
+        headers: await getAuthHeaders(),
     });
 
     if (!response.ok) {

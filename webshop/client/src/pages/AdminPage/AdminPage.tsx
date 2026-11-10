@@ -7,7 +7,7 @@ import {
 import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
-import { useProducts } from "../../helpers/useProducts";
+import { useProducts } from "../../hooks/useProducts";
 
 
 const emptyForm: CreateProductInput = {
@@ -72,7 +72,7 @@ export default function AdminPage() {
 
     return (
         <>
-            <h2 className="admin-panel">Product Management</h2>
+            <h1 className="admin-panel" data-cy="admin-panel">Product Management</h1>
             <main className="admin-page">
            
                 {error && <p role="alert">{error}</p>}
@@ -174,7 +174,7 @@ export default function AdminPage() {
                             id="product-category"
                             type="number"
                             min="1"
-                            max="3"
+                            max="4"
                             required
                             value={form.categoryId}
                             onChange={(event) => 

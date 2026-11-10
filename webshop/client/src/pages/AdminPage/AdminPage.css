@@ -16,7 +16,7 @@
     border-radius: 0.25rem;
 }
 
-label {
+.admin-page label {
     margin: 0;
     font-size: 14px;
 }
@@ -28,10 +28,11 @@ label {
     margin: 0;
 }
 
-button{
+.admin-page button{
     margin: 0.3rem;
+    padding: 0.5rem;;
 }
 
-th {
+.admin-page th {
     padding: 1.5rem;
 }

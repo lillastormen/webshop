@@ -7,13 +7,14 @@ export function useProducts() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    //useCallback keeps the function referance stable between renders
+    //useCallback keeps the function reference stable between renders
     const loadProducts = useCallback(async () => {
+        setLoading(true);
+
         try {
             const data = await getProducts();
             setProducts(data);
             setError(null);
-            setLoading(true);
         } catch (error) {
             console.error('Failed to fetch products:', error)
             setError('Could not load products');
