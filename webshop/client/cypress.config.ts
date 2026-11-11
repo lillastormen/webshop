@@ -96,7 +96,7 @@ export default defineConfig({
 
     baseUrl: "http://localhost:5173",
   },
-  
+
   expose: {
     SUPABASE_URL: env.VITE_SUPABASE_URL,
   },

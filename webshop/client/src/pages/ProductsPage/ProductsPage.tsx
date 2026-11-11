@@ -1,34 +1,16 @@
 import { useEffect, useState } from "react";
-import type { Product } from "../../types/Product";
 import type { Category } from "../../types/Category";
-import { getProducts } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import './ProductsPage.css'
 import { getCategories } from "../../services/categoryService";
+import { useProducts } from "../../hooks/useProducts";
 
 export default function ProductsPage() {
-    const [products, setProducts] = useState<Product[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
     const [categories, setCategories] = useState<Category[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
-    useEffect(() => {
-        const loadProducts = async () => {
-            try {
-                const data = await getProducts();
-                setProducts(data);
-            } catch {
-                setError('Could not load products');
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        loadProducts();
-       
-     }, []);
-
+    const { products, loading, error } = useProducts();
+     
      useEffect(() => {
         const loadCategories = async () => {
             try {
