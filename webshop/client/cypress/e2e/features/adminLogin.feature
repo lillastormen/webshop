@@ -61,7 +61,7 @@ Feature: Admin login
     And I am in the Admin Panel
     Then the Admin link shows "Admin(Log out)"
 
-  Scenario: Loggin out from the Admin Panel
+  Scenario: Logging out from the Admin Panel
     Given I am logged in
     And I am in the Admin Panel
     When I click on Admin

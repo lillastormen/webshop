@@ -107,6 +107,10 @@ Then(
   },
 );
 
+Then("I am logged out and sent to the shop page", () => {
+  cy.location("pathname").should("eq", "/");
+});
+
 Then("the Admin link shows {string}", (text: string) => {
   cy.get('[data-cy="admin-link"]').should("have.text", text);
 });
