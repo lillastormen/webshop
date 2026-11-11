@@ -46,6 +46,28 @@ Feature: Admin login
       | network error |
       | server error  |
 
+  Scenario: Seeing that I am not logged in
+    Given I am not logged in
+    And I am on the shop page
+    Then the Admin link shows "Admin(Not logged in)"
+
+  Scenario: Seeing that I am logged in
+    Given I am logged in
+    And I am on the shop page
+    Then the Admin link shows "Admin(Logged in)"
+
+  Scenario: Seeing the log out option when in the Admin Panel
+    Given I am logged in
+    And I am in the Admin Panel
+    Then the Admin link shows "Admin(Log out)"
+
+  Scenario: Logging out from the Admin Panel
+    Given I am logged in
+    And I am in the Admin Panel
+    When I click on Admin
+    Then I am logged out and sent to the shop page
+    And the Admin link shows "Admin(Not logged in)"
+    
   Scenario: Being sent back to the shop when going directly to the Admin Panel without being logged in
     Given I am not logged in
     When I go directly to the Admin Panel

@@ -2,6 +2,7 @@ import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
 import { createFakeSession } from "../fakeSession";
 
 const SUPABASE_LOGIN_URL = "**/auth/v1/token*";
+const SUPABASE_LOGOUT_URL = "**/auth/v1/logout*";
 
 const fillInFormAndSubmit = (email: string, password: string) => {
   cy.get('[data-cy="login-email"]').type(email);
@@ -39,6 +40,13 @@ Given("there is a {word} error", (problem: string) => {
       : { statusCode: 500, body: {} };
 
   cy.intercept("POST", SUPABASE_LOGIN_URL, response);
+});
+
+Given("I am in the Admin Panel", () => {
+  cy.intercept("POST", SUPABASE_LOGOUT_URL, { statusCode: 204 });
+
+  cy.visit("/admin");
+  cy.get('[data-cy="admin-panel"]').should("be.visible");
 });
 
 When("I click on Admin", () => {
@@ -98,6 +106,14 @@ Then(
     cy.get('[data-cy="login-modal"]').should("be.visible");
   },
 );
+
+Then("I am logged out and sent to the shop page", () => {
+  cy.location("pathname").should("eq", "/");
+});
+
+Then("the Admin link shows {string}", (text: string) => {
+  cy.get('[data-cy="admin-link"]').should("have.text", text);
+});
 
 Then("I am sent back to the shop page", () => {
   cy.location("pathname").should("eq", "/");

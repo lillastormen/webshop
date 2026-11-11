@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from "react";
-import { Link, useNavigate } from "react-router";
+import { useState, useEffect, type MouseEvent } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
 import { supabase } from "../services/supabase";
 import { isAuthApiError } from "@supabase/supabase-js";
 import { LoginModal } from "./Auth/LoginModal";
@@ -10,14 +10,46 @@ const GENERIC_ERROR = "Something went wrong. Please try again.";
 export function Header() {
   const [isAdminModalOpen, setIsAdminModalOpen] = useState(false);
   const [loginError, setLoginError] = useState<string>();
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   const navigate = useNavigate();
+
+  const location = useLocation();
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setIsLoggedIn(data.session !== null);
+    });
+
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      setIsLoggedIn(session !== null);
+    });
+
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  const isOnAdminPage = location.pathname === "/admin";
+
+  const adminLinkStatusText = !isLoggedIn
+    ? "Admin(Not logged in)"
+    : isOnAdminPage
+      ? "Admin(Log out)"
+      : "Admin(Logged in)";
 
   async function handleIsAdminLoggedIn(e: MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
 
     const { data } = await supabase.auth.getSession();
 
-    if (data.session) {
+    const hasSession = data.session !== null;
+
+    if (hasSession && isOnAdminPage) {
+      await supabase.auth.signOut();
+      navigate("/");
+      return;
+    }
+
+    if (hasSession) {
       navigate("/admin");
     } else {
       setIsAdminModalOpen(true);
@@ -58,7 +90,7 @@ export function Header() {
       <nav>
         <Link to="/">Shop</Link>
         <Link data-cy="admin-link" to="/admin" onClick={handleIsAdminLoggedIn}>
-          Admin
+          {adminLinkStatusText}
         </Link>
       </nav>
 
