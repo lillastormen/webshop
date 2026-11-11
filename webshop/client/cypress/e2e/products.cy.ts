@@ -1,3 +1,4 @@
+//checks if data returned by backend is actually displayed in the FE
 describe('Product catalogue', () => {
     it('displays products fetched from the backend', () => {
         cy.intercept('GET', "**/api/products*", (req) => {
@@ -18,7 +19,7 @@ describe('Product catalogue', () => {
 
         cy.get('[data-cy="product-link"]')
             .should('have.length', products.length)
-            .should('contain.text', products[0].name)
+            .should('contain.text', products[0].name);  
         });
     });
 });

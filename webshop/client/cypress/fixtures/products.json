@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "T-shirt",
+        "description": "Cotton T-shirt",
+        "price": 199,
+        "stock": 10,
+        "imageUrl": "/images/tshirt.jpg",
+        "categoryId": 1
+    },
+    {
+        "id": 2,
+        "name": "Headphones",
+        "description": "Wireless Headphones",
+        "price": 1199,
+        "stock": 5,
+        "imageUrl": "/images/headphones.jpg",
+        "categoryId": 2
+    },
+    {
+        "id": 3,
+        "name": "Nail Polish",
+        "description": "Orange nail polish",
+        "price": 99,
+        "stock": 100,
+        "imageUrl": "/image/nailpolish.jpg",
+        "categoryId": 3
+    },
+    {
+        "id": 4,
+        "name": "Keyboard",
+        "description": "Mechanical keyboard",
+        "price": 2299,
+        "stock": 2,
+        "imageUrl": "/images/keyboard.jpg",
+        "categoryId": 2
+    }
+]

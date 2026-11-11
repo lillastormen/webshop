@@ -1,0 +1,15 @@
+.product-page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.product-page > a {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.product-details {
+    max-width: 480px;
+    margin: 0 auto;
+}
