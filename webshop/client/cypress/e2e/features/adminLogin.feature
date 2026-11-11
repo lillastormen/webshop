@@ -45,3 +45,9 @@ Feature: Admin login
       | problem       |
       | network error |
       | server error  |
+
+  Scenario: Being sent back to the shop when going directly to the Admin Panel without being logged in
+    Given I am not logged in
+    When I go directly to the Admin Panel
+    Then I am sent back to the shop page
+    And I do not see the Admin Panel
