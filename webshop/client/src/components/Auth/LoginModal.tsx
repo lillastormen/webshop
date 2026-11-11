@@ -5,6 +5,7 @@ import {
 } from "react";
 
 import { LoginForm, type LoginData } from "./Login";
+import "./LoginModal.css";
 
 type LoginModalProps = {
   onSubmit: (data: LoginData) => void;
@@ -56,7 +57,9 @@ export function LoginModal({ onSubmit, onClose, error }: LoginModalProps) {
         aria-labelledby="login-title"
         style={modalStyle}
       >
-        <h2 id="login-title">Admin login</h2>
+        <h2 className="modal-title" id="login-title">
+          Admin login
+        </h2>
 
         {error && (
           <p data-cy="login-error" role="alert">
@@ -72,7 +75,7 @@ export function LoginModal({ onSubmit, onClose, error }: LoginModalProps) {
           aria-label="Close"
           onClick={onClose}
         >
-          <kbd>Esc</kbd>
+          <kbd>Close</kbd>
         </button>
       </div>
     </div>

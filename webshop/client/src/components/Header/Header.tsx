@@ -1,9 +1,10 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { supabase } from "../services/supabase";
+import { supabase } from "../../services/supabase";
 import { isAuthApiError } from "@supabase/supabase-js";
-import { LoginModal } from "./Auth/LoginModal";
-import type { LoginData } from "./Auth/Login";
+import { LoginModal } from "../Auth/LoginModal";
+import type { LoginData } from "../Auth/Login";
+import "./Header.css";
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
@@ -87,7 +88,7 @@ export function Header() {
 
   return (
     <>
-      <nav>
+      <nav className="header-nav">
         <Link to="/">Shop</Link>
         <Link data-cy="admin-link" to="/admin" onClick={handleIsAdminLoggedIn}>
           {adminLinkStatusText}
