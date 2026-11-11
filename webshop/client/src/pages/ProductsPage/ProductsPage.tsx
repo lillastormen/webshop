@@ -9,7 +9,7 @@ export default function ProductsPage() {
     const [categories, setCategories] = useState<Category[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
-    const { products, loading, error } = useProducts();
+     const { products, loading, error } = useProducts();
      
      useEffect(() => {
         const loadCategories = async () => {
