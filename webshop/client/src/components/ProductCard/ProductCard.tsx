@@ -2,7 +2,6 @@ import type { ProductCardProps } from '../../types/Product';
 import { Link } from 'react-router';
 import './ProductCard.css'
 
-
 export default function ProductCard({ 
     product, 
     showDescription = false,
@@ -29,6 +28,7 @@ export default function ProductCard({
                 </Link>
                 <p>{product.price} kr</p>
                 <p>{isInStock ? 'In stock' : 'Out of stock'}</p>
+              
                 {showDescription && product.description && (
                     <p>{product.description}</p>
                 )}

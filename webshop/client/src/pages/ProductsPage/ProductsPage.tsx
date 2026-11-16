@@ -4,8 +4,9 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import './ProductsPage.css'
 import { getCategories } from "../../services/categoryService";
 import { useProducts } from "../../hooks/useProducts";
+import type { ProductsPageProps } from "../../types/Product";
 
-export default function ProductsPage() {
+export default function ProductsPage({ addToCart }: ProductsPageProps) {
     const [categories, setCategories] = useState<Category[]>([]);
     const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
 
@@ -60,7 +61,10 @@ export default function ProductsPage() {
                 </select>
                 <div className="product-grid">
                     {filteredProducts.map((product) => (
-                        <ProductCard key={product.id} product={product} />
+                        <div>
+                            <ProductCard key={product.id} product={product}/>
+                            <button onClick={() => addToCart(product)}>Add to cart</button>
+                        </div>
                     ))}
                     {filteredProducts.length === 0 && (
                         <p data-cy='no-products'>No products found in this category.</p>

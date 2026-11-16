@@ -13,6 +13,10 @@ export interface ProductCardProps {
     showDescription?: boolean,
 }
 
+export interface ProductsPageProps {
+    addToCart: (product: Product) => void;
+}
+
 export type CreateProductInput = Omit<Product, "id">;
 
 export type UpdateProductInput = Partial<CreateProductInput>;

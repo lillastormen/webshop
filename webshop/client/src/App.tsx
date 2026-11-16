@@ -4,15 +4,19 @@ import ProductPage from "./pages/ProductPage/ProductPage";
 import AdminPage from "./pages/AdminPage/AdminPage";
 import { Header } from "./components/Header/Header";
 import { ProtectedAdminRoute } from "./components/ProtectedRoute";
+import Cart from "./components/Cart/Cart";
+import { useCart } from "./hooks/useCart";
+
 
 function App() {
+  const { cartItems, addItem } = useCart();
   return (
     <BrowserRouter>
       <Header />
 
       <Routes>
-        <Route path="/" element={<ProductsPage />} />
-        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/" element={<ProductsPage addToCart={addItem}/>} />
+        <Route path="/products" element={<ProductsPage addToCart={addItem} />} />
         <Route path="/products/:id" element={<ProductPage />} />
         <Route
           path="/admin"
@@ -22,6 +26,7 @@ function App() {
             </ProtectedAdminRoute>
           }
         />
+        <Route path="/cart" element={<Cart items={cartItems}/>} />
       </Routes>
     </BrowserRouter>
   );

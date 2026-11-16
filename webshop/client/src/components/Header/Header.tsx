@@ -89,10 +89,12 @@ export function Header() {
   return (
     <>
       <nav className="header-nav">
-        <Link to="/">Shop</Link>
+        <Link data-cy="shop-link" to="/">Shop</Link>
+        <Link data-cy="cart-link" to="/cart">Cart</Link>
         <Link data-cy="admin-link" to="/admin" onClick={handleIsAdminLoggedIn}>
           {adminLinkStatusText}
         </Link>
+      
       </nav>
 
       {isAdminModalOpen && (
