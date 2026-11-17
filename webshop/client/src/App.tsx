@@ -20,7 +20,7 @@ function App() {
         <Routes>
           <Route path="/" element={<ProductsPage addToCart={addItem}/>} />
           <Route path="/products" element={<ProductsPage addToCart={addItem} />} />
-          <Route path="/products/:id" element={<ProductPage />} />
+          <Route path="/products/:id" element={<ProductPage addToCart={addItem}/>} />
           <Route
             path="/admin"
             element={
@@ -32,7 +32,7 @@ function App() {
           <Route path="/cart" element={<Cart items={cartItems}/>} />
         </Routes>
       </Container>
-      
+
     </BrowserRouter>
     </>
 

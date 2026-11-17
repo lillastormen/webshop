@@ -19,6 +19,10 @@ export interface ProductsPageProps {
     addToCart: (product: Product) => void;
 }
 
+export interface ProductPageProps {
+    addToCart: (product: Product) => void;
+}
+
 export type CreateProductInput = Omit<Product, "id">;
 
 export type UpdateProductInput = Partial<CreateProductInput>;
