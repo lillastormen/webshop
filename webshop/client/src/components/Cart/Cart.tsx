@@ -1,5 +1,5 @@
 import type { CartProps } from '../../types/Cart'
-import { List, ListItem, ListItemText, Typography } from '@mui/material'
+import { Button, Card, CardContent, Divider, List, ListItem, ListItemText, Paper, Typography } from '@mui/material'
 
 export default function Cart({ items }: CartProps) {
     return (
@@ -11,16 +11,21 @@ export default function Cart({ items }: CartProps) {
             {items.length === 0 ? (
                 <Typography>Your cart is empty.</Typography>
             ) : (
-                <List>
-                    {items.map(({ product, quantity }) => (
-                        <ListItem key={product.id}>
-                            <ListItemText
-                                primary={product.name}
-                                secondary={`Quantity: ${quantity}`}
-                            />
-                        </ListItem>
-                    ))}
-                </List>
+                <Card sx={{ minWidth: 275}}>
+                    <CardContent>
+                        <List>
+                            {items.map(({ product, quantity }) => (
+                                <ListItem key={product.id}>
+                                    <ListItemText
+                                        primary={product.name}
+                                        secondary={`Quantity: ${quantity}`}
+                                    />
+                                    <Button>Hello</Button>
+                                </ListItem>
+                            ))}
+                        </List>
+                    </CardContent>
+                </Card>
             )}
         </section>
     );
