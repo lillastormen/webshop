@@ -12,26 +12,27 @@ import { Container } from "@mui/material";
 function App() {
   const { cartItems, addItem } = useCart();
   return (
-    <>    <BrowserRouter>
+    <>    
+    <BrowserRouter>
       <Header />
 
       <Container component="main" maxWidth="xl" sx={{ py: 3 }}>
-
-      <Routes>
-        <Route path="/" element={<ProductsPage addToCart={addItem}/>} />
-        <Route path="/products" element={<ProductsPage addToCart={addItem} />} />
-        <Route path="/products/:id" element={<ProductPage />} />
-        <Route
-          path="/admin"
-          element={
-            <ProtectedAdminRoute>
-              <AdminPage />
-            </ProtectedAdminRoute>
-          }
-        />
-        <Route path="/cart" element={<Cart items={cartItems}/>} />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<ProductsPage addToCart={addItem}/>} />
+          <Route path="/products" element={<ProductsPage addToCart={addItem} />} />
+          <Route path="/products/:id" element={<ProductPage />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedAdminRoute>
+                <AdminPage />
+              </ProtectedAdminRoute>
+            }
+          />
+          <Route path="/cart" element={<Cart items={cartItems}/>} />
+        </Routes>
       </Container>
+      
     </BrowserRouter>
     </>
 

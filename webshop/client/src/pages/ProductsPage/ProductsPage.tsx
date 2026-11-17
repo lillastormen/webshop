@@ -5,7 +5,7 @@ import './ProductsPage.css'
 import { getCategories } from "../../services/categoryService";
 import { useProducts } from "../../hooks/useProducts";
 import type { ProductsPageProps } from "../../types/Product";
-import { Box, Button, FormControl, Grid, InputLabel, NativeSelect, Typography } from "@mui/material";
+import { Box, Button, FormControl, InputLabel, NativeSelect, Typography } from "@mui/material";
 import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 
 export default function ProductsPage({ addToCart }: ProductsPageProps) {
@@ -49,7 +49,7 @@ export default function ProductsPage({ addToCart }: ProductsPageProps) {
       
             <FormControl variant="standard" sx={{ minWidth: 200, mb: 3 }}>
                 <InputLabel htmlFor="category-filter">
-                    Category
+             
                 </InputLabel>
 
                 <NativeSelect
@@ -72,13 +72,13 @@ export default function ProductsPage({ addToCart }: ProductsPageProps) {
 
             {filteredProducts.length === 0 ? (
                 <Typography data-cy="no-products">
-                    Bo products found in this category
+                    No products found in this category
                 </Typography>
             ) : (
                 <Box
                     sx={{
                         display: 'grid',
-                        gap: 2,
+                        gap: 1,
                         gridTemplateColumns: {
                             xs: 'repeat(2, minmax(0, 1fr))',
                             md: 'repeat(4, minmax(0, 1fr))',

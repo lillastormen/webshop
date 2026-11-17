@@ -4,6 +4,7 @@ import type { Product } from "../../types/Product";
 import { getProductById } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import './ProductPage.css'
+import { Box } from "@mui/material";
 
 export default function ProductPage() {
     const { id } = useParams<{ id: string }>();
@@ -46,11 +47,21 @@ export default function ProductPage() {
 
     return (
         <main className='product-page'>
-            <Link to="/products">Back to products</Link>
+          
 
-            <div className='product-details'>
-                <ProductCard product={product} showDescription/>
-            </div>
+        <Box sx={{  mx: 'auto', width: '100%' }}>
+            <Box sx={{ mb: 3}}>
+                <Link to="/products">Back to products</Link>
+            </Box>
+
+            <ProductCard 
+                product={product} 
+                layout='detail' 
+                showDescription
+            />
+            
+        </Box>
+           
         </main>
     );
 }
