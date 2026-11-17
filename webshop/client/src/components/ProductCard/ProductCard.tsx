@@ -1,7 +1,7 @@
 import type { ProductCardProps } from '../../types/Product';
 import { Link } from 'react-router';
 import { Box, Button, Card, CardContent, CardMedia, Stack, Typography } from '@mui/material';
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
+import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRounded';
 
 export default function ProductCard({ 
     product, 
@@ -9,8 +9,26 @@ export default function ProductCard({
     layout = 'catalog',
     addToCart,
 }: ProductCardProps) {
+
     const isInStock = product.stock > 0;
-    const layoutDetail = layout === 'detail'
+    const layoutDetail = layout === 'detail';
+
+    const cartButton = (
+        <Button
+            onClick={() => addToCart(product)}
+            sx={
+                layoutDetail 
+                    ? { p: 2, mt: 3, width: '100%', bgcolor: '#141414' } 
+                    : { p: 1, minWidth: 0 }   
+            }
+        >   
+            <AddShoppingCartRoundedIcon 
+                sx={{ 
+                    color: layoutDetail ? 'white' : 'inherit'
+                }}
+            /> 
+        </Button>
+    ) 
 
     return (
         <Card 
@@ -22,45 +40,53 @@ export default function ProductCard({
                 ...(layoutDetail && {
                     display: 'grid',
                     gridTemplateColumns: { 
-                        xs: '1fr',
-                        md: 'minmax(0, 3fr) minmax(0, 2fr)'
-                    },
-                    alignItems: 'start'
+                        xs: '1fr 1fr',
+                        md: 'minmax(0, 3fr) minmax(0, 2fr)', 
+                    }
                 })
             }}
         >
-             <Link 
-                to={`/products/${product.id}`} 
-                data-cy="productt-link" 
-                style={{ display: 'block', minWidth: 0 }}
-            >
-                <CardMedia
-                    component="img"
-                    image={product.imageUrl}
-                    alt={product.name}
-                    sx={{ 
-                        width: '100%', 
-                        aspectRatio: '2/3', 
-                        objectFit: 'cover'
-                    }}
-                />
-            </Link>
+            <Box sx={{ position: 'relative '}}>
+                <Link 
+                    to={`/products/${product.id}`} 
+                    data-cy="productt-link" 
+                    style={{ display: 'block', minWidth: 0 }}
+                >
+                    <CardMedia
+                        component="img"
+                        image={product.imageUrl}
+                        alt={product.name}
+                        sx={{ 
+                            width: '100%', 
+                            aspectRatio: '2/3', 
+                            objectFit: 'cover'
+                        }}
+                    />
+                </Link>
+            </Box>
           
             <CardContent sx={{ p: layoutDetail ? 3 : 2}}>
                 <Stack spacing={layoutDetail ? 2 : 0.5}>
                     <Box>
-                        <Typography 
-                            component='h3' 
-                            sx={{ textTransform: 'uppercase'}}
-                        >
-                            {product.name}
-                        </Typography>
+                        <Box sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: 1
+                        }}>
+                            <Typography 
+                                component='h3' 
+                                sx={{ textTransform: 'uppercase'}}
+                            >
+                                {product.name}
+                            </Typography>
 
-                        <Typography variant='body1' sx={{ fontWeight: 'bold'}}>
-                            {product.price},00 kr.
-                        </Typography>
+                            {!layoutDetail && cartButton}
+                        </Box>
+                            <Typography variant='body1' sx={{ fontWeight: 'bold'}}>
+                                {product.price},00 kr.
+                            </Typography> 
                     </Box>
-                   
 
                     <Typography
                         variant='body2'
@@ -69,21 +95,15 @@ export default function ProductCard({
                         {isInStock ? '' : 'Out of stock'}
                     </Typography>
 
-
                     {showDescription && product.description && (
                         <Typography variant='body2' color='text.secondary'>
                             {product.description}
                         </Typography>
                     )}
-
-                    <Button
-                        sx={{ p: 2 }}
-                        variant="contained"
-                        onClick={() => addToCart(product)}
-                    >
-                        <AddShoppingCartIcon />
-                    </Button>
                 </Stack>
+
+                {layoutDetail && cartButton}
+
             </CardContent>
         </Card>
     )

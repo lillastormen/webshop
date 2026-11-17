@@ -5,6 +5,7 @@ import { getProductById } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import './ProductPage.css'
 import { Box } from "@mui/material";
+import ChevronLeftOutlinedIcon from '@mui/icons-material/ChevronLeftOutlined';
 
 export default function ProductPage({ addToCart }: ProductPageProps) {
     const { id } = useParams<{ id: string }>();
@@ -46,12 +47,11 @@ export default function ProductPage({ addToCart }: ProductPageProps) {
     if (!product) return <p>Product not found</p>;
 
     return (
-        <main className='product-page'>
-          
-
         <Box sx={{  mx: 'auto', width: '100%' }}>
-            <Box sx={{ mb: 3}}>
-                <Link to="/products">Back to products</Link>
+            <Box sx={{ mb: 3 }}>
+                <Link to="/products">
+                    <ChevronLeftOutlinedIcon />
+                </Link>
             </Box>
 
             <ProductCard 
@@ -60,9 +60,6 @@ export default function ProductPage({ addToCart }: ProductPageProps) {
                 showDescription
                 addToCart={addToCart}
             />
-            
         </Box>
-           
-        </main>
     );
 }

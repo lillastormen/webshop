@@ -5,8 +5,8 @@ import './ProductsPage.css'
 import { getCategories } from "../../services/categoryService";
 import { useProducts } from "../../hooks/useProducts";
 import type { ProductsPageProps } from "../../types/Product";
-import { Box, Button, FormControl, InputLabel, NativeSelect, Typography } from "@mui/material";
-import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
+import { Box, FormControl, InputLabel, NativeSelect, Typography } from "@mui/material";
+
 
 export default function ProductsPage({ addToCart }: ProductsPageProps) {
     const [categories, setCategories] = useState<Category[]>([]);
@@ -93,7 +93,6 @@ export default function ProductsPage({ addToCart }: ProductsPageProps) {
                             sx={{ display: 'grid', gridTemplateRows: '1fr auto', gap: 0 }}
                         >
                             <ProductCard product={product} addToCart={addToCart}/>
-                          
                         </Box>
                     ))}
                 </Box>
