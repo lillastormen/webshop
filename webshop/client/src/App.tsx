@@ -6,13 +6,16 @@ import { Header } from "./components/Header/Header";
 import { ProtectedAdminRoute } from "./components/ProtectedRoute";
 import Cart from "./components/Cart/Cart";
 import { useCart } from "./hooks/useCart";
+import { Container } from "@mui/material";
 
 
 function App() {
   const { cartItems, addItem } = useCart();
   return (
-    <BrowserRouter>
+    <>    <BrowserRouter>
       <Header />
+
+      <Container component="main" maxWidth="xl" sx={{ py: 3 }}>
 
       <Routes>
         <Route path="/" element={<ProductsPage addToCart={addItem}/>} />
@@ -28,7 +31,10 @@ function App() {
         />
         <Route path="/cart" element={<Cart items={cartItems}/>} />
       </Routes>
+      </Container>
     </BrowserRouter>
+    </>
+
   );
 }
 

@@ -6,6 +6,8 @@ import { LoginModal } from "../Auth/LoginModal";
 import type { LoginData } from "../Auth/Login";
 import "./Header.css";
 import { AppBar, Button, Container, Toolbar } from "@mui/material";
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
@@ -99,7 +101,7 @@ export function Header() {
           borderColor: 'divider'
         }}
       >
-        <Container maxWidth="lg">
+        <Container maxWidth="xl">
           <Toolbar
             component="nav"
             aria-label="main-navigation"
@@ -113,7 +115,7 @@ export function Header() {
               color="inherit"
               sx={{ mr: 'auto', fontSize: '1rem', fontWeight: 600 }}
             >
-              Shop
+              SHOP
             </Button>
 
             <Button
@@ -122,7 +124,7 @@ export function Header() {
               data-cy="cart-link"
               variant="contained"
             >
-              Cart
+              <ShoppingCartIcon />
             </Button>
 
             <Button
@@ -132,6 +134,7 @@ export function Header() {
               color="inherit"
               onClick={handleIsAdminLoggedIn}
             >
+              <AccountCircleIcon/>
               {adminLinkStatusText}
             </Button>
           </Toolbar>

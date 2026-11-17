@@ -2,9 +2,9 @@ import { createTheme } from '@mui/material/styles'
 
 export const theme = createTheme({
     palette: {
-        primary: { main: '#1a1a19'},
+        primary: { main: '#20201f'},
         background: {
-            default: '#f9f6ec',
+            default: '#ededed',
             paper: '#f5f5f5'
         }
     },
