@@ -82,8 +82,8 @@ export default function ProductsPage({ addToCart }: ProductsPageProps) {
                         gridTemplateColumns: {
                             xs: 'repeat(2, minmax(0, 1fr))',
                             md: 'repeat(4, minmax(0, 1fr))',
-                            lg: 'repeat(6, minmax(0, 1fr))',
-                            xl: 'repeat(8, minmax(0, 1fr))',
+                            lg: 'repeat(5, minmax(0, 1fr))',
+                            xl: 'repeat(6, minmax(0, 1fr))',
                         }
                     }}
                 >
@@ -92,14 +92,8 @@ export default function ProductsPage({ addToCart }: ProductsPageProps) {
                             key={product.id}
                             sx={{ display: 'grid', gridTemplateRows: '1fr auto', gap: 0 }}
                         >
-                            <ProductCard product={product} />
-                            <Button
-                                sx={{ p: 2 }}
-                                variant="contained"
-                                onClick={() => addToCart(product)}
-                            >
-                                <AddShoppingCartIcon />
-                            </Button>
+                            <ProductCard product={product} addToCart={addToCart}/>
+                          
                         </Box>
                     ))}
                 </Box>

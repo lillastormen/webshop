@@ -11,7 +11,8 @@ export interface Product {
 export interface ProductCardProps {
     product: Product
     showDescription?: boolean,
-    layout?: 'catalog' | 'detail'
+    layout?: 'catalog' | 'detail',
+    addToCart: (product: Product) => void
 }
 
 export interface ProductsPageProps {

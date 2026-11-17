@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import type { Product } from "../../types/Product";
+import type { Product, ProductPageProps } from "../../types/Product";
 import { getProductById } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import './ProductPage.css'
 import { Box } from "@mui/material";
 
-export default function ProductPage() {
+export default function ProductPage({ addToCart }: ProductPageProps) {
     const { id } = useParams<{ id: string }>();
 
     const [product, setProduct] = useState<Product | null>(null);
@@ -58,6 +58,7 @@ export default function ProductPage() {
                 product={product} 
                 layout='detail' 
                 showDescription
+                addToCart={addToCart}
             />
             
         </Box>

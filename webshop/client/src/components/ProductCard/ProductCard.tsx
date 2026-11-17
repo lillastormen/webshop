@@ -1,11 +1,13 @@
 import type { ProductCardProps } from '../../types/Product';
 import { Link } from 'react-router';
-import { Box, Card, CardContent, CardMedia, Stack, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, CardMedia, Stack, Typography } from '@mui/material';
+import AddShoppingCartIcon from '@mui/icons-material/AddShoppingCart';
 
 export default function ProductCard({ 
     product, 
     showDescription = false,
-    layout = 'catalog'
+    layout = 'catalog',
+    addToCart,
 }: ProductCardProps) {
     const isInStock = product.stock > 0;
     const layoutDetail = layout === 'detail'
@@ -73,6 +75,14 @@ export default function ProductCard({
                             {product.description}
                         </Typography>
                     )}
+
+                    <Button
+                        sx={{ p: 2 }}
+                        variant="contained"
+                        onClick={() => addToCart(product)}
+                    >
+                        <AddShoppingCartIcon />
+                    </Button>
                 </Stack>
             </CardContent>
         </Card>
