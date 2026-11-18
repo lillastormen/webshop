@@ -5,7 +5,19 @@ import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ProductImage from '../Common/ProductImage';
 
-export default function Cart({ items, removeItem, increaseQuantity, decreaseQuantity }: CartProps) {
+export default function Cart({ 
+    items, 
+    removeItem, 
+    increaseQuantity, 
+    decreaseQuantity 
+}: CartProps) {
+
+    const totalPrice = items.reduce((total, item) => {
+        const itemTotal = item.product.price * item.quantity
+
+        return total + itemTotal;
+    }, 0)
+
     return (
         <>
             <Typography component='h1' variant='h5'>
@@ -34,6 +46,8 @@ export default function Cart({ items, removeItem, increaseQuantity, decreaseQuan
                                                 primary={product.name}
                                                 secondary={`${product.price},00 kr`}
                                             />
+
+                                
 
                                             <Stack
                                                 direction='row'
@@ -81,7 +95,15 @@ export default function Cart({ items, removeItem, increaseQuantity, decreaseQuan
                     </Grid>
 
                     <Grid size={5}>
-                        <Card>sss</Card>  
+                        <Card>
+                            <Typography>     
+                                Total: {totalPrice},00 kr
+                            </Typography>
+                    
+                            
+
+                            
+                        </Card>  
                     </Grid>  
                 </Grid>
             )}

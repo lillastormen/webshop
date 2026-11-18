@@ -52,6 +52,7 @@ export function useCart() {
         );
     }
 
+ 
     return { 
         cartItems, 
         addItem, 
