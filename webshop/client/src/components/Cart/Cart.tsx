@@ -1,5 +1,5 @@
 import type { CartProps } from '../../types/Cart'
-import { Button, Card, CardContent, Divider, List, ListItem, ListItemText, Paper, Typography } from '@mui/material'
+import { Button, Card, CardContent, List, ListItem, ListItemText, Typography } from '@mui/material'
 
 export default function Cart({ items }: CartProps) {
     return (

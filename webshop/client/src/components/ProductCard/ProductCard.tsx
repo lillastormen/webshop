@@ -18,15 +18,23 @@ export default function ProductCard({
             onClick={() => addToCart(product)}
             sx={
                 layoutDetail 
-                    ? { p: 2, mt: 3, width: '100%', bgcolor: '#141414' } 
-                    : { p: 1, minWidth: 0 }   
+                    ? { p: 2, mt: 3, width: '100%', bgcolor: 'primary.main' } 
+                    : { p: 0, minWidth: 0 }   
             }
         >   
-            <AddShoppingCartRoundedIcon 
-                sx={{ 
-                    color: layoutDetail ? 'white' : 'inherit'
-                }}
-            /> 
+            {layoutDetail 
+                ?   <Typography 
+                        sx={{ color: 'white '}}
+                    >
+                        ADD TO CART
+                    </Typography>
+                :   <AddShoppingCartRoundedIcon 
+                        sx={{ 
+                            color: layoutDetail ? 'primary.contrastTest' : 'inherit',
+                            fontSize: layoutDetail ? 24 :  20
+                        }}
+                    /> 
+            }
         </Button>
     ) 
 
@@ -58,15 +66,18 @@ export default function ProductCard({
                         alt={product.name}
                         sx={{ 
                             width: '100%', 
-                            aspectRatio: '2/3', 
+                          
+                            maxHeight: layoutDetail ? '80vh' : 'auto',
+                            mx: layoutDetail ? 0 : 'auto',
+                            aspectRatio: 2/3, 
                             objectFit: 'cover'
                         }}
                     />
                 </Link>
             </Box>
           
-            <CardContent sx={{ p: layoutDetail ? 3 : 2}}>
-                <Stack spacing={layoutDetail ? 2 : 0.5}>
+            <CardContent sx={{ p: layoutDetail ? 3 : 1 }}>
+                <Stack spacing={layoutDetail ? 2 : 0}>
                     <Box>
                         <Box sx={{
                             display: 'flex',
