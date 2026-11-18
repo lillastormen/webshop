@@ -1,5 +1,5 @@
 import type { CartProps } from '../../types/Cart'
-import { Card, CardContent, Grid, IconButton, List, ListItem, ListItemText, Stack, Typography } from '@mui/material'
+import { Box, Button, Card, CardContent, Grid, IconButton, List, ListItem, ListItemText, Stack, Typography } from '@mui/material'
 import RemoveIcon from '@mui/icons-material/Remove';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -28,7 +28,7 @@ export default function Cart({
                 <Typography>Your cart is empty.</Typography>
             ) : (
                 <Grid container columnSpacing={2}>
-                    <Grid size={7}>
+                    <Grid size={8}>
                         <Card>
                             <CardContent>
                                 <List>
@@ -46,8 +46,6 @@ export default function Cart({
                                                 primary={product.name}
                                                 secondary={`${product.price},00 kr`}
                                             />
-
-                                
 
                                             <Stack
                                                 direction='row'
@@ -84,9 +82,7 @@ export default function Cart({
                                                 >
                                                     <DeleteIcon />
                                                 </IconButton>
-
                                             </Stack>
-
                                         </ListItem>
                                     ))}
                                 </List>
@@ -94,16 +90,33 @@ export default function Cart({
                         </Card>
                     </Grid>
 
-                    <Grid size={5}>
+                    <Grid size={4}>
                         <Card>
-                            <Typography>     
-                                Total: {totalPrice},00 kr
-                            </Typography>
-                    
+                            <Box sx={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', p: 3}}>
+                                <Typography sx={{ textTransform: 'uppercase'}}>     
+                                    Total 
+                                </Typography>
+                                <Typography sx={{ fontWeight: 'bold'}}>
+                                    {totalPrice},00 kr
+                                </Typography>        
+                            </Box>  
+                               <Button
+                                sx={{ 
+                                    p: 2, 
                             
+                                    width: '100%', 
+                                    bgcolor: 'primary.main', 
+                                    color: 'primary.contrastText' 
+                                }}
+                            >
+                                <Typography sx={{ textTransform: 'uppercase'}}>
+                                    Checkout
+                                </Typography>
+                             
+                            </Button>
+                        </Card>
 
-                            
-                        </Card>  
+                     
                     </Grid>  
                 </Grid>
             )}

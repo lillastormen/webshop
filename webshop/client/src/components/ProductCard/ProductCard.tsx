@@ -1,6 +1,6 @@
 import type { ProductCardProps } from '../../types/Product';
 import { Link } from 'react-router';
-import { Box, Button, Card, CardContent, CardMedia, Stack, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, Stack, Typography } from '@mui/material';
 import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRounded';
 import ProductImage from '../Common/ProductImage';
 
@@ -25,13 +25,13 @@ export default function ProductCard({
         >   
             {layoutDetail 
                 ?   <Typography 
-                        sx={{ color: 'white '}}
+                        sx={{ color: 'primary.contrastText'}}
                     >
                         ADD TO CART
                     </Typography>
                 :   <AddShoppingCartRoundedIcon 
                         sx={{ 
-                            color: layoutDetail ? 'primary.contrastTest' : 'inherit',
+                            color: layoutDetail ? 'primary.contrastText' : 'inherit',
                             fontSize: layoutDetail ? 24 :  20
                         }}
                     /> 
