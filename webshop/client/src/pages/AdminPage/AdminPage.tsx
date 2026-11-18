@@ -8,6 +8,7 @@ import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
 import { useProducts } from "../../hooks/useProducts";
+import { Box, Card } from "@mui/material";
 
 
 const emptyForm: CreateProductInput = {
@@ -71,12 +72,14 @@ export default function AdminPage() {
     if (loading) return <p>Loading products...</p>
 
     return (
-        <>
+        <Box sx={{ color: 'primary.main'}}>
             <h1 className="admin-panel" data-cy="admin-panel">Product Management</h1>
+            <Card >
             <main className="admin-page">
            
                 {error && <p role="alert">{error}</p>}
 
+                <Box sx={{ color: 'primary.main'}}>
                 <div className="products-list-container">
                     <h3>Products</h3>
 
@@ -122,6 +125,7 @@ export default function AdminPage() {
                         </table>
                     </div>
                 </div>
+                </Box>
 
                 <div className="add-product-container">
                     <h3>{editingId === null ? 'Add new product' : 'Edit product'}</h3>
@@ -209,6 +213,7 @@ export default function AdminPage() {
                     </form>
                 </div>
             </main>
-        </>
+            </Card>
+        </Box>
     );
 }
