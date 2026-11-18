@@ -8,7 +8,7 @@ export const theme = createTheme({
             contrastText: '#f0f0eb'
         },
         secondary: {
-            main: '#335648',
+            main: '#447763',
             contrastText: '#FFFFFF'
         },
         background: {
@@ -17,7 +17,7 @@ export const theme = createTheme({
         },
         text: {
             primary: '#292C29',
-            secondary: '#585858'
+            secondary: '#797676'
         },
         divider: '#5f5f5f'
     },

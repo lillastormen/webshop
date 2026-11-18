@@ -10,7 +10,14 @@ import { Container } from "@mui/material";
 
 
 function App() {
-  const { cartItems, addItem } = useCart();
+
+  const { 
+    cartItems, 
+    addItem,
+    removeItem,
+    increaseQuantity,
+    decreaseQuantity
+  } = useCart();
   return (
     <>    
     <BrowserRouter>
@@ -29,7 +36,17 @@ function App() {
               </ProtectedAdminRoute>
             }
           />
-          <Route path="/cart" element={<Cart items={cartItems}/>} />
+          <Route 
+            path="/cart" 
+            element={
+              <Cart 
+                items={cartItems}
+                increaseQuantity={increaseQuantity}
+                decreaseQuantity={decreaseQuantity}
+                removeItem={removeItem}
+              />
+            } 
+          />
         </Routes>
       </Container>
 

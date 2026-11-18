@@ -7,4 +7,7 @@ export type CartItem = {
 
 export type CartProps = {
     items: CartItem[];
+    increaseQuantity: (productId: number) => void;
+    decreaseQuantity: (productId: number) => void;
+    removeItem: (productId: number) => void;
 }

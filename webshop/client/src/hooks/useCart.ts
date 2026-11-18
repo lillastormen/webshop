@@ -25,5 +25,38 @@ export function useCart() {
         });
     }
 
-    return { cartItems, addItem };
+    function removeItem(productId: number) {
+        setCartItems((items) => 
+        items.filter((item) => item.product.id !== productId))
+    }
+
+    function increaseQuantity(productId: number) {
+        setCartItems((items) =>
+            items.map((item) =>
+                item.product.id === productId &&
+                item.quantity < item.product.stock  
+                    ? { ...item, quantity: item.quantity + 1 } 
+                    : item
+            )
+        );
+    }
+
+    function decreaseQuantity(productId: number) {
+        setCartItems((items) =>
+            items.map((item) =>
+                item.product.id === productId &&
+                item.quantity > 1
+                    ? { ...item, quantity: item.quantity - 1}
+                    : item
+            )
+        );
+    }
+
+    return { 
+        cartItems, 
+        addItem, 
+        removeItem,
+        increaseQuantity,
+        decreaseQuantity 
+    };
 }
