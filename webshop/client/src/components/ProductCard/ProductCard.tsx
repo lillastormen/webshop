@@ -2,6 +2,7 @@ import type { ProductCardProps } from '../../types/Product';
 import { Link } from 'react-router';
 import { Box, Button, Card, CardContent, CardMedia, Stack, Typography } from '@mui/material';
 import AddShoppingCartRoundedIcon from '@mui/icons-material/AddShoppingCartRounded';
+import ProductImage from '../Common/ProductImage';
 
 export default function ProductCard({ 
     product, 
@@ -60,18 +61,10 @@ export default function ProductCard({
                     data-cy="productt-link" 
                     style={{ display: 'block', minWidth: 0 }}
                 >
-                    <CardMedia
-                        component="img"
-                        image={product.imageUrl}
+                    <ProductImage 
+                        src={product.imageUrl}
                         alt={product.name}
-                        sx={{ 
-                            width: '100%', 
-                          
-                            maxHeight: layoutDetail ? '80vh' : 'auto',
-                            mx: layoutDetail ? 0 : 'auto',
-                            aspectRatio: 2/3, 
-                            objectFit: 'cover'
-                        }}
+                        layoutDetail={layoutDetail}
                     />
                 </Link>
             </Box>

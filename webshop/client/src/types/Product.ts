@@ -26,3 +26,10 @@ export interface ProductPageProps {
 export type CreateProductInput = Omit<Product, "id">;
 
 export type UpdateProductInput = Partial<CreateProductInput>;
+
+export interface ProductImageProps {
+    src: string,
+    alt: string,
+    layoutDetail?: boolean,
+    thumbnail?: boolean
+}
