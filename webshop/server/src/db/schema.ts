@@ -1,0 +1,46 @@
+import {
+  pgTable,
+  unique,
+  bigint,
+  varchar,
+  foreignKey,
+  check,
+  text,
+  numeric,
+  integer,
+} from "drizzle-orm/pg-core";
+import { sql } from "drizzle-orm";
+
+export const categories = pgTable(
+  "categories",
+  {
+    // You can use { mode: "bigint" } if numbers are exceeding js number limitations
+    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    name: varchar({ length: 100 }).notNull(),
+  },
+  (table) => [unique("categories_name_key").on(table.name)],
+).enableRLS();
+
+export const products = pgTable(
+  "products",
+  {
+    // You can use { mode: "bigint" } if numbers are exceeding js number limitations
+    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    name: varchar({ length: 255 }).notNull(),
+    description: text(),
+    price: numeric({ precision: 10, scale: 2, mode: "number" }).notNull(),
+    stock: integer().default(0).notNull(),
+    imageUrl: text("image_url").notNull(),
+    // You can use { mode: "bigint" } if numbers are exceeding js number limitations
+    categoryId: bigint("category_id", { mode: "number" }).notNull(),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.categoryId],
+      foreignColumns: [categories.id],
+      name: "products_category_id_fkey",
+    }).onDelete("restrict"),
+    check("products_price_check", sql`price >= (0)::numeric`),
+    check("products_stock_check", sql`stock >= 0`),
+  ],
+).enableRLS();
