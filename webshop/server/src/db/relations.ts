@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm/relations";
-import { categories, products } from "../../drizzle/schema.js";
+import { categories, products } from "./schema.js";
 
 export const productsRelations = relations(products, ({ one }) => ({
   category: one(categories, {
