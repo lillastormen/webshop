@@ -8,7 +8,9 @@ import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
 import { useProducts } from "../../hooks/useProducts";
-import { Box, Card } from "@mui/material";
+import { Box, Button, Card, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
 
 
 const emptyForm: CreateProductInput = {
@@ -23,6 +25,7 @@ const emptyForm: CreateProductInput = {
 export default function AdminPage() {
     const [form, setForm] = useState<CreateProductInput>(emptyForm);
     const [editingId, setEditingId] = useState<number | null>(null);
+    const [isSaving, setIsSaving] = useState(false);
 
     const { products, loading, error, setError, loadProducts } = useProducts();
 
@@ -69,151 +72,284 @@ export default function AdminPage() {
         }
     };
 
+    const handleSaveRow = async () => {
+        if (editingId === null || isSaving) return;
+
+        if (
+            form.name.trim() === '' ||
+            !Number.isFinite(form.price) ||
+            form.price < 1 ||
+            !Number.isSafeInteger(form.stock) ||
+            form.stock < 0 ||
+            !Number.isSafeInteger(form.categoryId) ||
+            form.categoryId < 1
+        ) {
+            setError('Enter a name, valid price, stock and category ID');
+            return;
+        }
+
+        setIsSaving(true);
+        setError(null);
+
+        try {
+            await updateProduct(editingId, form);
+
+            setEditingId(null);
+            setForm(emptyForm);
+            await loadProducts();
+        } catch (error) {
+            console.error(error);
+            setError('Could not save product');
+        } finally {
+            setIsSaving(false);
+        }
+    };
+
+    const handleCancelEdit = () => {
+        setEditingId(null);
+        setForm(emptyForm);
+        setError(null);
+    }
+
     if (loading) return <p>Loading products...</p>
 
     return (
-        <Box sx={{ color: 'primary.main'}}>
-            <h1 className="admin-panel" data-cy="admin-panel">Product Management</h1>
-            <Card >
-            <main className="admin-page">
-           
-                {error && <p role="alert">{error}</p>}
+        <>
+            <Typography component="h1" variant="h5" data-cy="admin-panel">Product Management</Typography>
+            
+            <Box sx={{ color: 'primary.main'}}>
+                <Typography variant="h6">Products</Typography>
+                <Card>
+                    {error && <p role="alert">{error}</p>}
 
-                <Box sx={{ color: 'primary.main'}}>
-                <div className="products-list-container">
-                    <h3>Products</h3>
+                    <TableContainer>
+                        <Table className="admin-table">
+                            <TableHead>
+                                <TableRow>
+                                    <TableCell>Product</TableCell>
+                                    <TableCell>Price</TableCell>
+                                    <TableCell>Stock</TableCell>
+                                    <TableCell>Category ID</TableCell>
+                                    <TableCell>Actions</TableCell>
+                                </TableRow>
+                            </TableHead>
 
-                    <div className="admin-product-list-wrapper">
-                        <table className="admin-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">Product</th>
-                                    <th scope="col">Price</th>
-                                    <th scope="col">Stock</th>
-                                    <th scope="col">Category ID</th>
-                                    <th scope="col">Actions</th>
-                                </tr>
-                            </thead>
-
-                            <tbody>
+                            <TableBody>
                                 {products.map((product) => (
-                                    <tr key={product.id}>
+                                    <TableRow key={product.id} hover>
+                                        <TableCell>
+                                            {editingId === product.id ? (
+                                                <TextField
+                                                    label='Name'
+                                                    size='small'
+                                                    disabled={isSaving}
+                                                    value={form.name}
+                                                    onChange={(event) => 
+                                                        setForm({ ...form, name: event.target.value })
+                                                    }
+                                                />
+                                                ) : (
+                                                    product.name
+                                                )}
+                                        </TableCell>
 
-                                        <td>{product.name}</td>
-                                        <td>{product.price} kr</td>
-                                        <td>{product.stock}</td>
-                                        <td>{product.categoryId}</td>
+                                        <TableCell>
+                                            {editingId === product.id ? (
+                                                <TextField
+                                                    label='Price'
+                                                    type='number'
+                                                    size='small'
+                                                    disabled={isSaving}
+                                                    value={form.price}
+                                                    slotProps={{ htmlInput : { min: 1} }}
+                                                    onChange={(event) => 
+                                                        setForm({ ...form, price: Number(event.target.value) })
+                                                    }
+                                                    sx={{ width: 100 }}
+                                                />
+                                            ) : (
+                                                    `${product.price},00 kr`
+                                                )}
+                                        </TableCell>
 
-                                        <td className="admin-table-actions">
-                                            <button 
-                                                type="button" 
-                                                onClick={() => handleEditProduct(product)}
-                                            >
-                                                Edit
-                                            </button>
+                                        <TableCell>
+                                            {editingId === product.id ? (
+                                                <TextField
+                                                    label='Stock'
+                                                    type='number'
+                                                    size='small'
+                                                    disabled={isSaving}
+                                                    value={form.stock}
+                                                    slotProps={{ htmlInput: { min: 0 } }}
+                                                    onChange={(event) => 
+                                                        setForm({ ...form, stock: Number(event.target.value) })
+                                                    }
+                                                    sx={{ width: 100 }} 
+                                                />
+                                            ) : (
+                                                    product.stock
+                                                )}
+                                        </TableCell>
 
-                                            <button 
-                                                type="button" 
-                                                onClick={() => handleDeleteProduct(product.id)}
-                                            >
-                                                Delete
-                                            </button>
-                                        </td>
-                                    </tr>
+                                          <TableCell>
+                                            {editingId === product.id ? (
+                                                <TextField
+                                                    label='Category ID'
+                                                    type='number'
+                                                    size='small'
+                                                    disabled={isSaving}
+                                                    value={form.categoryId}
+                                                    slotProps={{ htmlInput: { min: 1, max: 4 } }}
+                                                    onChange={(event) => 
+                                                        setForm({ ...form, categoryId: Number(event.target.value) })
+                                                    }
+                                                    sx={{ width: 100 }} 
+                                                />
+                                            ) : (
+                                                    product.categoryId
+                                                )}
+                                        </TableCell>
+
+                                        <TableCell className="admin-table-actions">
+                                            {editingId === product.id ? (
+                                                <>
+                                                    <Button
+                                                        disabled={isSaving}
+                                                        onClick={handleSaveRow}
+                                                    >
+                                                        {isSaving ? 'Saving' : 'Save'}
+                                                    </Button>
+
+                                                    <Button 
+                                                        disabled={isSaving}
+                                                        onClick={handleCancelEdit}
+                                                    >
+                                                        Cancel
+                                                    </Button>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <IconButton 
+                                                        type="button"
+                                                        aria-label={`Edit ${product.name}`}
+                                                        disabled={editingId !== null}
+                                                        onClick={() => handleEditProduct(product)}
+                                                    >
+                                                        <EditIcon />
+                                                    </IconButton>
+
+                                                    <IconButton 
+                                                        type="button"
+                                                        aria-label={`Delete ${product.name}`}
+                                                        disabled={editingId !== null}
+                                                        onClick={() => handleDeleteProduct(product.id)}
+                                                    >
+                                                        <DeleteIcon />
+                                                    </IconButton>
+
+                                                </>
+                                            )}
+                  
+                                        </TableCell>
+                                    </TableRow>
                                 ))}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                </Box>
+                            </TableBody>
+                        </Table>
+                    </TableContainer>
+                </Card>
+            </Box>
 
-                <div className="add-product-container">
-                    <h3>{editingId === null ? 'Add new product' : 'Edit product'}</h3>
+            {editingId === null && (
+                <Box sx={{ mt: 3}}>
+                    <Typography variant="h6">Add new product</Typography>
+                    <Card>
+                        <div className="add-product-container">
 
-                    <form className="admin-form" onSubmit={saveEditedProduct}>
-                        <label htmlFor="product-name">Name</label>
-                        <input
-                            id="product-name"
-                            placeholder="Name"
-                            required
-                            value={form.name}
-                            onChange={(event) => 
-                                setForm({...form, name: event.target.value})
-                            }
-                        />
-                        <label htmlFor="product-price">Price</label>
-                        <input
-                            id="product-price"
-                            type="number"
-                            min="1"
-                            required
-                            value={form.price}
-                            onChange={(event) => 
-                                setForm({...form, price: Number(event.target.value)})
-                            }
-                        />
-                        <label htmlFor="product-stock">Stock</label>
-                        <input
-                            id="product-stock"
-                            type="number"
-                            min="0"
-                            required
-                            value={form.stock}
-                            onChange={(event) => 
-                                setForm({...form, stock: Number(event.target.value)})
-                            }
-                        />
-                        <label htmlFor="product-image">Image</label>
-                        <input
-                            id="product-image"
-                            placeholder="Image URL"
-                            required
-                            value={form.imageUrl}
-                            onChange={(event) => 
-                                setForm({...form, imageUrl: event.target.value})
-                            }
-                        />
-                        <label htmlFor="product-category">Category</label>
-                        <input
-                            id="product-category"
-                            type="number"
-                            min="1"
-                            max="4"
-                            required
-                            value={form.categoryId}
-                            onChange={(event) => 
-                                setForm({...form, categoryId: Number(event.target.value)})
-                            }
-                        />
-                        <label htmlFor="product-description">Description</label>
-                        <textarea
-                            id="product-description"
-                            placeholder="Description"
-                            value={form.description ?? ''}
-                            onChange={(event) => 
-                                setForm({...form, description: event.target.value})
-                            }
-                        />
+                        <form className="admin-form" onSubmit={saveEditedProduct}>
+                            <label htmlFor="product-name">Name</label>
+                            <input
+                                id="product-name"
+                                placeholder="Name"
+                                required
+                                value={form.name}
+                                onChange={(event) => 
+                                    setForm({...form, name: event.target.value})
+                                }
+                            />
+                            <label htmlFor="product-price">Price</label>
+                            <input
+                                id="product-price"
+                                type="number"
+                                min="1"
+                                required
+                                value={form.price}
+                                onChange={(event) => 
+                                    setForm({...form, price: Number(event.target.value)})
+                                }
+                            />
+                            <label htmlFor="product-stock">Stock</label>
+                            <input
+                                id="product-stock"
+                                type="number"
+                                min="0"
+                                required
+                                value={form.stock}
+                                onChange={(event) => 
+                                    setForm({...form, stock: Number(event.target.value)})
+                                }
+                            />
+                            <label htmlFor="product-image">Image</label>
+                            <input
+                                id="product-image"
+                                placeholder="Image URL"
+                                required
+                                value={form.imageUrl}
+                                onChange={(event) => 
+                                    setForm({...form, imageUrl: event.target.value})
+                                }
+                            />
+                            <label htmlFor="product-category">Category</label>
+                            <input
+                                id="product-category"
+                                type="number"
+                                min="1"
+                                max="4"
+                                required
+                                value={form.categoryId}
+                                onChange={(event) => 
+                                    setForm({...form, categoryId: Number(event.target.value)})
+                                }
+                            />
+                            <label htmlFor="product-description">Description</label>
+                            <textarea
+                                id="product-description"
+                                placeholder="Description"
+                                value={form.description ?? ''}
+                                onChange={(event) => 
+                                    setForm({...form, description: event.target.value})
+                                }
+                            />
 
-                        <button type="submit">
-                            {editingId === null ? 'Add product' : 'Save changes'}
-                        </button>
-
-                        {editingId !== null && (
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setEditingId(null);
-                                    setForm(emptyForm);
-                                }}
-                            >
-                                Cancel
+                            <button type="submit">
+                               Add product
                             </button>
-                        )}
-                    </form>
-                </div>
-            </main>
-            </Card>
-        </Box>
+
+                            {editingId !== null && (
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setEditingId(null);
+                                        setForm(emptyForm);
+                                    }}
+                                >
+                                    Cancel
+                                </button>
+                            )}
+                        </form>
+                            </div>
+                </Card>
+            </Box>
+            )}
+        </>
     );
 }
