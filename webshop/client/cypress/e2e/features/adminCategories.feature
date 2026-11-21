@@ -54,7 +54,7 @@ Feature: Admin category management
     When I add a category named "Clothing"
     Then I see the message "Category already exists" in the category form
 
-  Scenario: Svaing a category without a name
+  Scenario: Saving a category without a name
     Given I am logged in
     And I am on the category management page
     When I add a category without a name

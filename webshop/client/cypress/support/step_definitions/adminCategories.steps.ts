@@ -13,7 +13,7 @@ type Category = {
 const CATEGORIES_URL = "**/api/categories*";
 const PRODUCTS_URL = "**/api/products*";
 
-const getCategories = (callback: (categories: Category[]) => void) => {
+const editCategories = (callback: (categories: Category[]) => void) => {
   cy.fixture<Category[]>("categories.json").then(callback);
 };
 
@@ -35,11 +35,11 @@ const getCategoryNames = () => {
   });
 };
 
-const getCategoryRow = (name: string) => {
-  cy.get('[data-cy="category-name"]')
+const getCategoryRow = (name: string) =>
+  cy
+    .get('[data-cy="category-name"]')
     .filter((_, element) => element.textContent?.trim() === name)
     .closest('[data-cy="category-row"]');
-};
 
 const fillInCategoryFormAndSave = (name: string) => {
   if (name) cy.get('[data-cy="category-name-input"]').clear().type(name);
@@ -56,4 +56,84 @@ Given("I am on the category management page", () => {
   cy.get('[data-cy="category-page"]').should("be.visible");
 });
 
-When();
+When("I click on Manage Categories", () => {
+  cy.get('[data-cy="manage-categories-link"]').click();
+});
+
+When("I add a category named ${string}", (name: string) => {
+  editCategories((categories) => {
+    const alreadyExists = categories.some((c) => c.name === name);
+
+    if (alreadyExists) {
+      cy.intercept("POST", CATEGORIES_URL, {
+        statusCode: 400,
+        body: { error: "Category already exists" },
+      });
+    } else {
+      const newCategory = { id: 99, name };
+
+      cy.intercept("POST", CATEGORIES_URL, {
+        statusCode: 201,
+        body: newCategory,
+      });
+
+      cy.intercept("GET", CATEGORIES_URL, {
+        body: { ...categories, newCategory },
+      });
+    }
+
+    cy.get('[data-cy="add-category"]').click();
+    fillInCategoryFormAndSave(name);
+  });
+});
+
+When(
+  "I rename the category from ${string} to ${string}",
+  (oldName: string, newName: string) => {
+    editCategories((categories) => {
+      const id = findCategoryId(categories, oldName);
+
+      cy.intercept("PATCH", `**/api/categories/${id}`, {
+        body: { id, name: newName },
+      });
+
+      cy.intercept("GET", CATEGORIES_URL, {
+        body: categories.map((c) => (c.id === id ? { id, name: newName } : c)),
+      });
+    });
+
+    getCategoryRow(oldName).find('[data-cy="edit-category"]').click();
+    fillInCategoryFormAndSave(newName);
+  },
+);
+
+When("I delete the category {string}", (name: string) => {
+  cy.on("window:confirm", () => true);
+
+  editCategories((categories) => {
+    const id = findCategoryId(categories, name);
+
+    cy.intercept("DELETE", `**/api/categories/${id}`, {
+      statusCode: 204,
+    });
+
+    cy.intercept("GET", CATEGORIES_URL, {
+      body: categories.filter((c) => c.id !== id),
+    });
+  });
+
+  getCategoryRow(name).find('[data-cy="delete-category"]').click();
+});
+
+When("I try to delete the category {string}", (name: string) => {
+  getCategoryRow(name).find('[data-cy="delete-category"]').click();
+});
+
+When("I add a category without a name", () => {
+  cy.get('[data-cy="add-category"]').click();
+  fillInCategoryFormAndSave("");
+});
+
+When("I go directly to the category management page", () => {
+  cy.visit("/admin/categories");
+});
