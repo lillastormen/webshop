@@ -8,9 +8,11 @@ import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
 import { useProducts } from "../../hooks/useProducts";
-import { Box, Button, Card, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
+import { Box, Button, Card, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
+import SaveIcon from '@mui/icons-material/Save';
+import CancelIcon from '@mui/icons-material/Cancel';
 
 
 const emptyForm: CreateProductInput = {
@@ -123,7 +125,21 @@ export default function AdminPage() {
                     {error && <p role="alert">{error}</p>}
 
                     <TableContainer>
-                        <Table className="admin-table">
+                        <Table 
+                            className="admin-table"
+                            sx={{
+                                tableLayout: 'fixed',
+                          
+                                '& .MuiTableRow-root': {
+                                    height: 80
+                                },
+                                '& .MuiTableCell-root': {
+                                    boxSizing: 'border-box',
+                                    px: 2,
+                                    py: 1
+                                }
+                            }}
+                        >
                             <TableHead>
                                 <TableRow>
                                     <TableCell>Product</TableCell>
@@ -212,21 +228,25 @@ export default function AdminPage() {
 
                                         <TableCell className="admin-table-actions">
                                             {editingId === product.id ? (
-                                                <>
-                                                    <Button
+                                                <Stack direction="row">
+                                                    <IconButton
                                                         disabled={isSaving}
                                                         onClick={handleSaveRow}
                                                     >
-                                                        {isSaving ? 'Saving' : 'Save'}
-                                                    </Button>
+                                                        {isSaving 
+                                                            ? 'Saving' 
+                                                            : <SaveIcon />
+                                                              
+                                                        }
+                                                    </IconButton>
 
-                                                    <Button 
+                                                    <IconButton 
                                                         disabled={isSaving}
                                                         onClick={handleCancelEdit}
                                                     >
-                                                        Cancel
-                                                    </Button>
-                                                </>
+                                                        <CancelIcon />
+                                                    </IconButton>
+                                                </Stack>
                                             ) : (
                                                 <>
                                                     <IconButton 
