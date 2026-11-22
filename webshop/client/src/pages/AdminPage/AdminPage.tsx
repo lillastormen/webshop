@@ -14,6 +14,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
 import { useCategories } from "../../hooks/useCategories";
+import CategorySelect from "../../components/Common/CategorySelect";
 
 
 const emptyForm: CreateProductInput = {
@@ -211,25 +212,12 @@ export default function AdminPage() {
 
                                         <TableCell>
                                             {editingId === product.id ? (
-                                                <TextField
-                                                    select
-                                                    label='Category'
+                                                <CategorySelect 
+                                                    categories={categories}
+                                                    value={form.categoryId}
+                                                    onChange={(categoryId) => setForm({ ...form, categoryId })}
                                                     disabled={isSaving}
-                                                    value={categories.length > 0 ? form.categoryId : ''}    
-                                                    onChange={(event) => 
-                                                        setForm({ ...form, categoryId: Number(event.target.value) })
-                                                    }
-                                                    sx={{ width: 100 }} 
-                                                >
-                                                    {categories.map((category) => (
-                                                        <MenuItem key={category.id} value={category.id}>
-                                                            {category.name}
-                                                        </MenuItem>
-                                                    ))}
-
-                                                </TextField>
-
-
+                                                />
                                             ) : (
                                                     categories.find((category) => 
                                                         category.id === product.categoryId
@@ -342,16 +330,11 @@ export default function AdminPage() {
                                             }
                                         />
 
-                                        <TextField 
+                                        <CategorySelect 
                                             id="product-category"
-                                            label="Category"
-                                            required
-                                            fullWidth
-                                            slotProps={{ htmlInput: { min: 1, max: 4 } }}
+                                            categories={categories}
                                             value={form.categoryId}
-                                            onChange={(event) =>
-                                                setForm({ ...form, categoryId: Number(event.target.value) })
-                                            }
+                                            onChange={(categoryId) => setForm({ ...form, categoryId })}
                                         />
                                     </Box>
 
