@@ -8,11 +8,12 @@ import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
 import { useProducts } from "../../hooks/useProducts";
-import { Box, Button, Card, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
+import { Box, Button, Card, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography, MenuItem } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
+import { useCategories } from "../../hooks/useCategories";
 
 
 const emptyForm: CreateProductInput = {
@@ -30,6 +31,7 @@ export default function AdminPage() {
     const [isSaving, setIsSaving] = useState(false);
 
     const { products, loading, error, setError, loadProducts } = useProducts();
+    const { categories } = useCategories();
 
     const handleEditProduct = (product: Product) => {
         setEditingId(product.id);
@@ -145,7 +147,7 @@ export default function AdminPage() {
                                     <TableCell>Product</TableCell>
                                     <TableCell>Price</TableCell>
                                     <TableCell>Stock</TableCell>
-                                    <TableCell>Category ID</TableCell>
+                                    <TableCell>Category</TableCell>
                                     <TableCell>Actions</TableCell>
                                 </TableRow>
                             </TableHead>
@@ -207,22 +209,31 @@ export default function AdminPage() {
                                                 )}
                                         </TableCell>
 
-                                          <TableCell>
+                                        <TableCell>
                                             {editingId === product.id ? (
                                                 <TextField
-                                                    label='Category ID'
-                                                    type='number'
-                                                    size='small'
+                                                    select
+                                                    label='Category'
                                                     disabled={isSaving}
-                                                    value={form.categoryId}
-                                                    slotProps={{ htmlInput: { min: 1, max: 4 } }}
+                                                    value={categories.length > 0 ? form.categoryId : ''}    
                                                     onChange={(event) => 
                                                         setForm({ ...form, categoryId: Number(event.target.value) })
                                                     }
                                                     sx={{ width: 100 }} 
-                                                />
+                                                >
+                                                    {categories.map((category) => (
+                                                        <MenuItem key={category.id} value={category.id}>
+                                                            {category.name}
+                                                        </MenuItem>
+                                                    ))}
+
+                                                </TextField>
+
+
                                             ) : (
-                                                    product.categoryId
+                                                    categories.find((category) => 
+                                                        category.id === product.categoryId
+                                                    )?.name ?? product.categoryId
                                                 )}
                                         </TableCell>
 
@@ -282,93 +293,107 @@ export default function AdminPage() {
             {editingId === null && (
                 <Box sx={{ mt: 3}}>
                     <Typography variant="h6">Add new product</Typography>
-                    <Card>
-                        <div className="add-product-container">
 
-                        <form className="admin-form" onSubmit={saveEditedProduct}>
-                            <label htmlFor="product-name">Name</label>
-                            <input
-                                id="product-name"
-                                placeholder="Name"
-                                required
-                                value={form.name}
-                                onChange={(event) => 
-                                    setForm({...form, name: event.target.value})
-                                }
-                            />
-                            <label htmlFor="product-price">Price</label>
-                            <input
-                                id="product-price"
-                                type="number"
-                                min="1"
-                                required
-                                value={form.price}
-                                onChange={(event) => 
-                                    setForm({...form, price: Number(event.target.value)})
-                                }
-                            />
-                            <label htmlFor="product-stock">Stock</label>
-                            <input
-                                id="product-stock"
-                                type="number"
-                                min="0"
-                                required
-                                value={form.stock}
-                                onChange={(event) => 
-                                    setForm({...form, stock: Number(event.target.value)})
-                                }
-                            />
-                            <label htmlFor="product-image">Image</label>
-                            <input
-                                id="product-image"
-                                placeholder="Image URL"
-                                required
-                                value={form.imageUrl}
-                                onChange={(event) => 
-                                    setForm({...form, imageUrl: event.target.value})
-                                }
-                            />
-                            <label htmlFor="product-category">Category</label>
-                            <input
-                                id="product-category"
-                                type="number"
-                                min="1"
-                                max="4"
-                                required
-                                value={form.categoryId}
-                                onChange={(event) => 
-                                    setForm({...form, categoryId: Number(event.target.value)})
-                                }
-                            />
-                            <label htmlFor="product-description">Description</label>
-                            <textarea
-                                id="product-description"
-                                placeholder="Description"
-                                value={form.description ?? ''}
-                                onChange={(event) => 
-                                    setForm({...form, description: event.target.value})
-                                }
-                            />
-
-                            <button type="submit">
-                               Add product
-                            </button>
-
-                            {editingId !== null && (
-                                <button
-                                    type="button"
-                                    onClick={() => {
-                                        setEditingId(null);
-                                        setForm(emptyForm);
+                    <Card sx={{ p: { xs: 2, md: 3 } }}>
+                        <Box component='form' onSubmit={saveEditedProduct}>
+                            <Stack spacing={3}>
+                                <TextField 
+                                    id="product-name"
+                                    label="Name"
+                                    required
+                                    fullWidth
+                                    value={form.name}
+                                    onChange={(event) =>
+                                        setForm({ ...form, name: event.target.value })
+                                    }
+                                />
+                          
+                                <Box
+                                    sx={{
+                                        display: 'grid',
+                                        gridTemplateColumns: {
+                                            xs: '1fr',
+                                            sm: 'repeat(3, 1fr)'
+                                        },
+                                        gap: 2
                                     }}
                                 >
-                                    Cancel
-                                </button>
-                            )}
-                        </form>
-                            </div>
-                </Card>
-            </Box>
+                                    <TextField 
+                                        id="product-price"
+                                        label="Price"
+                                        required
+                                        fullWidth
+                                        slotProps={{ htmlInput: { min: 1 } }}
+                                        value={form.price}
+                                        onChange={(event) =>
+                                            setForm({ ...form, price: Number(event.target.value) })
+                                        }
+                                    />
+
+                                        <TextField 
+                                            id="product-stock"
+                                            label="Stock"
+                                            required
+                                            fullWidth
+                                            slotProps={{ htmlInput: { min: 0 } }}
+                                            value={form.stock}
+                                            onChange={(event) =>
+                                                setForm({ ...form, stock: Number(event.target.value) })
+                                            }
+                                        />
+
+                                        <TextField 
+                                            id="product-category"
+                                            label="Category"
+                                            required
+                                            fullWidth
+                                            slotProps={{ htmlInput: { min: 1, max: 4 } }}
+                                            value={form.categoryId}
+                                            onChange={(event) =>
+                                                setForm({ ...form, categoryId: Number(event.target.value) })
+                                            }
+                                        />
+                                    </Box>
+
+                                    <TextField 
+                                        id="product-image"
+                                        label="Image URL"
+                                        required
+                                        fullWidth
+                                        value={form.imageUrl}
+                                        onChange={(event) =>
+                                            setForm({ ...form, imageUrl: event.target.value })
+                                        }
+                                    />
+
+                                    <TextField 
+                                        id="product-description"
+                                        label="Description"
+                                        multiline
+                                        fullWidth
+                                        minRows={4}
+                                        value={form.description ?? ''}
+                                        onChange={(event) =>
+                                            setForm({ ...form, description: event.target.value })
+                                        }
+                                    />
+
+                                    <Button
+                                        type="submit"
+                                        variant="contained"
+                                        sx={{
+                                            width: '25%',
+                                            alignSelf: 'center',
+                                            py: 1.5
+                                        }}
+                                    >
+                                        Add
+                                    </Button>
+            
+                                </Stack>
+                            </Box>
+                        </Card>
+                </Box>
             )}
         </>
     );
