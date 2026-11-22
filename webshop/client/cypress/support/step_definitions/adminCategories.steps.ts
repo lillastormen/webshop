@@ -27,13 +27,12 @@ const findCategoryId = (categories: Category[], name: string): number => {
   return category.id;
 };
 
-const getCategoryNames = () => {
+const getCategoryNames = () =>
   cy.get('[data-cy="category-name"]').then(($names) => {
     [...$names].map((element) => {
       element.textContent?.trim();
     });
   });
-};
 
 const getCategoryRow = (name: string) =>
   cy
@@ -136,4 +135,38 @@ When("I add a category without a name", () => {
 
 When("I go directly to the category management page", () => {
   cy.visit("/admin/categories");
+});
+
+Then("I see the category management page", () => {
+  cy.location("pathname").should("eq", "/admin/categories");
+  cy.get('[data-cy="category-page"]').should("be.visible");
+});
+
+Then("I see these categories:", (table: DataTable) => {
+  const expectedCategoryNames = table.hashes().map((row) => row.name);
+
+  getCategoryNames().should("deep.equal", expectedCategoryNames);
+});
+
+Then("I see the category ${string} in the list", (name: string) => {
+  getCategoryNames().should("include", name);
+});
+
+Then("I do not see the category ${string} in the list", (name: string) => {
+  getCategoryNames().should("not.include", name);
+});
+
+Then(
+  "I see the message ${string} at the top of the page",
+  (message: string) => {
+    cy.get('[data-cy="category-page-error"]')
+      .should("be.visible")
+      .and("contain", message);
+  },
+);
+
+Then("I see the message ${string} in the category form", (message: string) => {
+  cy.get('[data-cy="category-form-error"]')
+    .should("be.visible")
+    .and("contain", message);
 });
