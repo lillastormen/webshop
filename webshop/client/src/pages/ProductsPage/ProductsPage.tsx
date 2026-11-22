@@ -1,6 +1,5 @@
 import { useState } from "react";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import './ProductsPage.css'
 import { useProducts } from "../../hooks/useProducts";
 import type { ProductsPageProps } from "../../types/Product";
 import { Box, FormControl, InputLabel, NativeSelect, Typography } from "@mui/material";

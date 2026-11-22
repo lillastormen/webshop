@@ -6,7 +6,6 @@ import {
 } from "../../services/productService";
 import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
-import './AdminPage.css'
 import { useProducts } from "../../hooks/useProducts";
 import { Box, Button, Card, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
@@ -123,7 +122,21 @@ export default function AdminPage() {
         <>
             <Typography component="h1" variant="h5" data-cy="admin-panel">Product Management</Typography>
             
-            <Box sx={{ color: 'primary.main'}}>
+            <Stack direction="row" spacing={3} sx={{ my: 3 }}>
+                <Button component="a" href="#products">
+                    Products
+                </Button>
+
+                 <Button 
+                    component="a" 
+                    href="#products"
+                    disabled={editingId !== null}
+                >
+                    Add new product
+                </Button>
+            </Stack>
+
+            <Box id="products" sx={{ color: 'primary.main', scrollMarginTop: 80 }}>
                 <Typography variant="h6">Products</Typography>
                 <Card>
                     {error && <p role="alert">{error}</p>}
@@ -280,7 +293,7 @@ export default function AdminPage() {
             </Box>
 
             {editingId === null && (
-                <Box sx={{ mt: 3}}>
+                <Box id="#add-product" sx={{ mt: 3, scrollMarginTop: 80 }}>
                     <Typography variant="h6">Add new product</Typography>
 
                     <Card sx={{ p: { xs: 2, md: 3 } }}>
