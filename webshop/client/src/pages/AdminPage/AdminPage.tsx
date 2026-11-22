@@ -8,13 +8,14 @@ import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import './AdminPage.css'
 import { useProducts } from "../../hooks/useProducts";
-import { Box, Button, Card, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography, MenuItem } from "@mui/material";
+import { Box, Button, Card, IconButton, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
 import { useCategories } from "../../hooks/useCategories";
-import CategorySelect from "../../components/Common/CategorySelect";
+import CategorySelect from "./CategorySelect";
+import NumberInput from "./NumberInput";
 
 
 const emptyForm: CreateProductInput = {
@@ -306,28 +307,20 @@ export default function AdminPage() {
                                         gap: 2
                                     }}
                                 >
-                                    <TextField 
-                                        id="product-price"
-                                        label="Price"
-                                        required
-                                        fullWidth
-                                        slotProps={{ htmlInput: { min: 1 } }}
-                                        value={form.price}
-                                        onChange={(event) =>
-                                            setForm({ ...form, price: Number(event.target.value) })
-                                        }
-                                    />
+                                        <NumberInput 
+                                            id="product-price"
+                                            label="Price"
+                                            required
+                                            value={form.price}
+                                            onChange={(price) => setForm({ ...form, price})}
+                                        />
 
-                                        <TextField 
+                                        <NumberInput 
                                             id="product-stock"
                                             label="Stock"
                                             required
-                                            fullWidth
-                                            slotProps={{ htmlInput: { min: 0 } }}
                                             value={form.stock}
-                                            onChange={(event) =>
-                                                setForm({ ...form, stock: Number(event.target.value) })
-                                            }
+                                            onChange={(stock) => setForm({ ...form, stock})}
                                         />
 
                                         <CategorySelect 
