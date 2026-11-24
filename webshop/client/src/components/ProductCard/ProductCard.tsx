@@ -17,15 +17,16 @@ export default function ProductCard({
     const cartButton = (
         <Button
             onClick={() => addToCart(product)}
+            disabled={product.stock <= +0 }
             sx={
                 layoutDetail 
-                    ? { p: 2, mt: 3, width: '100%', bgcolor: 'primary.main' } 
+                    ? { p: 2, mt: 3, width: '100%', bgcolor: 'primary.main', color: 'primary.main' } 
                     : { p: 0, minWidth: 0 }   
             }
         >   
             {layoutDetail 
                 ?   <Typography 
-                        sx={{ color: 'primary.contrastText'}}
+                        sx={{ color: 'primary.contrastText'}} 
                     >
                         ADD TO CART
                     </Typography>
@@ -88,7 +89,7 @@ export default function ProductCard({
                             {!layoutDetail && cartButton}
                         </Box>
                             <Typography variant='body1' sx={{ fontWeight: 'bold'}}>
-                                {product.price},00 kr.
+                                {Number(product.price).toFixed(2).replace('.', ',')} kr
                             </Typography> 
                     </Box>
 

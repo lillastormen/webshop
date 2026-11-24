@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import ProductsPage from "./pages/ProductsPage/ProductsPage";
 import ProductPage from "./pages/ProductPage/ProductPage";
-import AdminPage from "./pages/AdminPage/AdminPage";
+import Admin from "./pages/Admin/AdminPage";
 import { Header } from "./components/Header/Header";
 import { ProtectedAdminRoute } from "./components/ProtectedRoute";
 import Cart from "./components/Cart/Cart";
@@ -32,7 +32,7 @@ function App() {
             path="/admin"
             element={
               <ProtectedAdminRoute>
-                <AdminPage />
+                <Admin />
               </ProtectedAdminRoute>
             }
           />

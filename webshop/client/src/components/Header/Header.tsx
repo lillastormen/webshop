@@ -4,8 +4,7 @@ import { supabase } from "../../services/supabase";
 import { isAuthApiError } from "@supabase/supabase-js";
 import { LoginModal } from "../Auth/LoginModal";
 import type { LoginData } from "../Auth/Login";
-import "./Header.css";
-import { AppBar, Button, Container, IconButton, Toolbar } from "@mui/material";
+import { AppBar, Button, Container, Toolbar } from "@mui/material";
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 

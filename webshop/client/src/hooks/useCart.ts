@@ -6,6 +6,8 @@ export function useCart() {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
     function addItem(product: Product) {
+        if (product.stock <= 0) return; 
+        
         setCartItems((items) => {
             const isInCart = items.some(
                 (item) => item.product.id === product.id
