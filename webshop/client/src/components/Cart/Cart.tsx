@@ -35,6 +35,7 @@ export default function Cart({
                                     {items.map(({ product, quantity }) => (
                                         <ListItem
                                             key={product.id}
+                                            data-cy='cart-item'
                                             sx={{ flexWrap: 'wrap', gap: 2 }}
                                         >
                                             <ProductImage 
@@ -67,7 +68,7 @@ export default function Cart({
                                                         <RemoveIcon sx={{ mr: 1 }}/>
                                                     </IconButton>
                                                     
-                                                    {quantity}
+                                                    <Typography data-cy='cart-quantity'>{quantity}</Typography>
 
                                                     <IconButton
                                                         disabled={quantity >= product.stock}
@@ -115,8 +116,6 @@ export default function Cart({
                              
                             </Button>
                         </Card>
-
-                     
                     </Grid>  
                 </Grid>
             )}

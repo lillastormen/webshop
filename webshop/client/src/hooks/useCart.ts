@@ -14,7 +14,7 @@ export function useCart() {
 
     useEffect(() => {
         localStorage.setItem('cart', JSON.stringify(cartItems));
-    }, [cartItems]);
+    }, [cartItems])
 
     function addItem(product: Product) {
         if (product.stock <= 0) return; 
@@ -30,7 +30,8 @@ export function useCart() {
             }
 
             return items.map((item) => 
-                item.product.id === product.id
+                item.product.id === product.id &&
+                item.quantity < product.stock
                 ? { ...item, quantity: item.quantity + 1 }
                 : item
             )   

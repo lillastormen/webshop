@@ -18,6 +18,8 @@ export default function ProductCard({
         <Button
             onClick={() => addToCart(product)}
             disabled={product.stock <= +0 }
+            data-cy='add-to-cart'
+            aria-label={`Add ${product.name} to cart`}
             sx={
                 layoutDetail 
                     ? { p: 2, mt: 3, width: '100%', bgcolor: 'primary.main', color: 'primary.main' } 
@@ -43,6 +45,7 @@ export default function ProductCard({
     return (
         <Card 
             component="article"
+            data-cy="product-card"
             sx={{ 
                 minWidth: 0, 
                 width: '100%',
@@ -59,7 +62,7 @@ export default function ProductCard({
             <Box sx={{ position: 'relative '}}>
                 <Link 
                     to={`/products/${product.id}`} 
-                    data-cy="productt-link" 
+                    data-cy="product-link" 
                     style={{ display: 'block', minWidth: 0 }}
                 >
                     <ProductImage 
