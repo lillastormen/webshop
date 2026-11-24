@@ -201,7 +201,7 @@ export default function AdminPage() {
                                                     sx={{ width: 100 }}
                                                 />
                                             ) : (
-                                                    `${product.price},00 kr`
+                                                    `${Number(product.price).toFixed(2)} kr`
                                                 )}
                                         </TableCell>
 
@@ -323,6 +323,7 @@ export default function AdminPage() {
                                         <NumberInput 
                                             id="product-price"
                                             label="Price"
+                                            data-cy="product-price"
                                             required
                                             value={form.price}
                                             onChange={(price) => setForm({ ...form, price})}
@@ -331,6 +332,7 @@ export default function AdminPage() {
                                         <NumberInput 
                                             id="product-stock"
                                             label="Stock"
+                                            data-cy="product-stock"
                                             required
                                             value={form.stock}
                                             onChange={(stock) => setForm({ ...form, stock})}

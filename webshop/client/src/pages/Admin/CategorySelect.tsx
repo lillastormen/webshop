@@ -13,6 +13,7 @@ export default function CategorySelect({
             select
             id={id}
             label="Category"
+            data-cy={id}
             required
             fullWidth
             disabled={disabled}

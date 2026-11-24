@@ -1,5 +1,4 @@
 import { TextField } from '@mui/material';
-import { useState } from 'react';
 
 type NumberInputProps = {
     id?: string,
@@ -8,6 +7,8 @@ type NumberInputProps = {
     onChange: (value: number) => void;
     required?: boolean,
     disabled?: boolean,
+    step?: number,
+    'data-cy'?: string
 }
 
 export default function NumberInput({
@@ -16,31 +17,34 @@ export default function NumberInput({
     value,
     onChange,
     required = false,
-    disabled = false
+    disabled = false,
+    step = 1,
 }: NumberInputProps) {
-    const [error, setError] = useState(false)
     return (
         <TextField
             id={id}
             label={label}
-            type='text'
+            type='number'
             fullWidth
             required={required}
             disabled={disabled}
-            error={error}
-            helperText={error ? 'Use digits only.' : ''}
-            slotProps={{ htmlInput: { inputMode: 'numeric' } }}
-            value={value === 0 ? '' : value}
+            slotProps={{ 
+                htmlInput: { 
+                    min: 0,
+                step,
+                'data-cy': id
+                } 
+            }}
+            value={value}
             onChange={(event) => {
-                const input = event.target.value;
+                if (event.target instanceof HTMLInputElement) {
+                    const nextValue = event.target.valueAsNumber;
 
-                if (!/^\d*$/.test(input)) {
-                   setError(true);
-                   return;
+                    if (Number.isFinite(nextValue)) {
+                        onChange(nextValue)
+                    }
                 }
-
-                setError(false)
-                onChange(Number(input));
+               
             }}
         />
     )
