@@ -28,11 +28,11 @@ const findCategoryId = (categories: Category[], name: string): number => {
 };
 
 const getCategoryNames = () =>
-  cy.get('[data-cy="category-name"]').then(($names) => {
-    [...$names].map((element) => {
-      element.textContent?.trim();
-    });
-  });
+  cy
+    .get('[data-cy="category-name"]')
+    .then(($names) =>
+      [...$names].map((element) => element.textContent?.trim()),
+    );
 
 const getCategoryRow = (name: string) =>
   cy
@@ -59,13 +59,13 @@ When("I click on Manage Categories", () => {
   cy.get('[data-cy="manage-categories-link"]').click();
 });
 
-When("I add a category named ${string}", (name: string) => {
+When("I add a category named {string}", (name: string) => {
   editCategories((categories) => {
     const alreadyExists = categories.some((c) => c.name === name);
 
     if (alreadyExists) {
       cy.intercept("POST", CATEGORIES_URL, {
-        statusCode: 400,
+        statusCode: 409,
         body: { error: "Category already exists" },
       });
     } else {
@@ -77,7 +77,7 @@ When("I add a category named ${string}", (name: string) => {
       });
 
       cy.intercept("GET", CATEGORIES_URL, {
-        body: { ...categories, newCategory },
+        body: [...categories, newCategory],
       });
     }
 
@@ -87,7 +87,7 @@ When("I add a category named ${string}", (name: string) => {
 });
 
 When(
-  "I rename the category from ${string} to ${string}",
+  "I rename the category from {string} to {string}",
   (oldName: string, newName: string) => {
     editCategories((categories) => {
       const id = findCategoryId(categories, oldName);
@@ -148,25 +148,31 @@ Then("I see these categories:", (table: DataTable) => {
   getCategoryNames().should("deep.equal", expectedCategoryNames);
 });
 
-Then("I see the category ${string} in the list", (name: string) => {
+Then("I see the category {string} in the list", (name: string) => {
   getCategoryNames().should("include", name);
 });
 
-Then("I do not see the category ${string} in the list", (name: string) => {
+Then("I do not see the category {string} in the list", (name: string) => {
   getCategoryNames().should("not.include", name);
 });
 
-Then(
-  "I see the message ${string} at the top of the page",
-  (message: string) => {
-    cy.get('[data-cy="category-page-error"]')
-      .should("be.visible")
-      .and("contain", message);
-  },
-);
+Then("I see the message {string} at the top of the page", (message: string) => {
+  cy.get('[data-cy="category-page-error"]')
+    .should("be.visible")
+    .and("contain", message);
+});
 
-Then("I see the message ${string} in the category form", (message: string) => {
+Then("I see the message {string} in the category form", (message: string) => {
   cy.get('[data-cy="category-form-error"]')
     .should("be.visible")
     .and("contain", message);
 });
+
+Then(
+  "I see the message {string} under the category form field",
+  (message: string) => {
+    cy.get('[data-cy="category-name-error"]')
+      .should("be.visible")
+      .and("contain", message);
+  },
+);

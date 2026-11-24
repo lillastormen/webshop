@@ -7,7 +7,6 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["node", "cypress"]
-  },
-  "include": ["src", "cypress"]
+    "types": ["node"]
+  }
 }
