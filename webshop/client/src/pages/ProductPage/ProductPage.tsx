@@ -3,7 +3,6 @@ import { Link, useParams } from "react-router";
 import type { Product, ProductPageProps } from "../../types/Product";
 import { getProductById } from "../../services/productService";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import './ProductPage.css'
 import { Box } from "@mui/material";
 import ChevronLeftOutlinedIcon from '@mui/icons-material/ChevronLeftOutlined';
 
