@@ -125,6 +125,15 @@ When("I delete the category {string}", (name: string) => {
 });
 
 When("I try to delete the category {string}", (name: string) => {
+  editCategories((categories) => {
+    const id = findCategoryId(categories, name);
+
+    cy.intercept("DELETE", `**/api/categories/${id}`, {
+      statusCode: 409,
+      body: { error: "Category is in use" },
+    });
+  });
+
   getCategoryRow(name).find('[data-cy="delete-category"]').click();
 });
 
