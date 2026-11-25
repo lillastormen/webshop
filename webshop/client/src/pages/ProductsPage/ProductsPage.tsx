@@ -1,31 +1,17 @@
-import { useEffect, useState } from "react";
-import type { Category } from "../../types/Category";
+import { useState } from "react";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import './ProductsPage.css'
-import { getCategories } from "../../services/categoryService";
 import { useProducts } from "../../hooks/useProducts";
 import type { ProductsPageProps } from "../../types/Product";
 import { Box, FormControl, InputLabel, NativeSelect, Typography } from "@mui/material";
+import { useCategories } from "../../hooks/useCategories";
 
 
 export default function ProductsPage({ addToCart }: ProductsPageProps) {
-    const [categories, setCategories] = useState<Category[]>([]);
+
     const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
-
+      
+    const { categories } = useCategories();
     const { products, loading, error } = useProducts();
-     
-    useEffect(() => {
-    const loadCategories = async () => {
-        try {
-            const data = await getCategories();
-            setCategories(data);
-        } catch (error) {
-            console.error('Failed to load categories: ', error);
-        }
-    };
-
-    void loadCategories();
-    }, []);
 
     if (loading) return <p>Loading products...</p>
     if (error) return <p role="alert">{error}</p>

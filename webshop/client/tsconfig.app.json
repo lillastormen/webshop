@@ -22,5 +22,6 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "cypress"]
+  "include": ["src", "cypress"],
+  "exclude": ["src/**/*.cy.tsx", "src/**/*.cy.ts"]
 }
