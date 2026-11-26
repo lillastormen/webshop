@@ -9,5 +9,5 @@
     "skipLibCheck": true,
     "types": ["node", "cypress"]
   },
-  "include": ["src", "cypress"]
+  "include": ["src", "cypress", "drizzle.config.ts"]
 }
