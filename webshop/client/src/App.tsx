@@ -9,8 +9,15 @@ import { useCart } from "./hooks/useCart";
 import { Container } from "@mui/material";
 
 function App() {
-  const { cartItems, addItem, removeItem, increaseQuantity, decreaseQuantity } =
-    useCart();
+  const {
+    cartItems,
+    addItem,
+    removeItem,
+    increaseQuantity,
+    decreaseQuantity,
+    clearCart,
+  } = useCart();
+
   return (
     <>
       <BrowserRouter>
@@ -43,6 +50,7 @@ function App() {
                   increaseQuantity={increaseQuantity}
                   decreaseQuantity={decreaseQuantity}
                   removeItem={removeItem}
+                  clearCart={clearCart}
                 />
               }
             />

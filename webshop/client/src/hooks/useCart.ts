@@ -65,11 +65,16 @@ export function useCart() {
     );
   }
 
+  function clearCart() {
+    setCartItems([]);
+  }
+
   return {
     cartItems,
     addItem,
     removeItem,
     increaseQuantity,
     decreaseQuantity,
+    clearCart,
   };
 }

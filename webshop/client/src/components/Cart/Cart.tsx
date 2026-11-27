@@ -1,5 +1,8 @@
+import { useState } from "react";
 import type { CartProps } from "../../types/Cart";
+import { createOrder } from "../../services/orderService";
 import {
+  Alert,
   Box,
   Button,
   Card,
@@ -22,7 +25,40 @@ export default function Cart({
   removeItem,
   increaseQuantity,
   decreaseQuantity,
+  clearCart,
 }: CartProps) {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+  const [orderId, setOrderId] = useState<number | null>(null);
+
+  async function handleCheckout() {
+    if (isSubmitting || items.length === 0) return;
+
+    setIsSubmitting(true);
+    setError("");
+    setOrderId(null);
+
+    try {
+      const order = await createOrder({
+        items: items.map((item) => ({
+          productId: item.product.id,
+          quantity: item.quantity,
+        })),
+      });
+
+      setOrderId(order.id);
+      clearCart();
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Could not place your order. Please try again",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   const totalPrice = items.reduce((total, item) => {
     const itemTotal = item.product.price * item.quantity;
 
@@ -35,8 +71,30 @@ export default function Cart({
         Cart
       </Typography>
 
+      {orderId !== null && (
+        <Alert
+          severity="success"
+          data-cy="order-success"
+          sx={{
+            my: 2,
+          }}
+        >
+          Thank you for your order! Your order nr is {orderId}
+        </Alert>
+      )}
+
+      {error && (
+        <Alert
+          severity="error"
+          data-cy="order-error"
+          sx={{
+            my: 2,
+          }}
+        ></Alert>
+      )}
+
       {items.length === 0 ? (
-        <Typography>Your cart is empty.</Typography>
+        orderId === null && <Typography>Your cart is empty.</Typography>
       ) : (
         <Grid container columnSpacing={2}>
           <Grid size={8}>
@@ -56,7 +114,7 @@ export default function Cart({
                       />
                       <ListItemText
                         primary={product.name}
-                        secondary={`${product.price},00 kr`}
+                        secondary={`${Number(product.price).toFixed(2).replace(".", ",")} kr`}
                       />
 
                       <Stack
@@ -74,7 +132,7 @@ export default function Cart({
                         >
                           <IconButton
                             aria-label={`Decrease quantity of ${product.name}`}
-                            disabled={quantity <= 1}
+                            disabled={isSubmitting || quantity <= 1}
                             onClick={() => decreaseQuantity(product.id)}
                           >
                             <RemoveIcon sx={{ mr: 1 }} />
@@ -86,7 +144,7 @@ export default function Cart({
 
                           <IconButton
                             aria-label={`Increase quantity of ${product.name}`}
-                            disabled={quantity >= product.stock}
+                            disabled={isSubmitting || quantity >= product.stock}
                             onClick={() => increaseQuantity(product.id)}
                           >
                             <AddIcon sx={{ ml: 1 }} />
@@ -95,6 +153,7 @@ export default function Cart({
 
                         <IconButton
                           aria-label={`Remove ${product.name} from the cart`}
+                          disabled={isSubmitting}
                           onClick={() => removeItem(product.id)}
                         >
                           <DeleteIcon />
@@ -121,20 +180,22 @@ export default function Cart({
                   Total
                 </Typography>
                 <Typography sx={{ fontWeight: "bold" }}>
-                  {totalPrice},00 kr
+                  {totalPrice.toFixed(2).replace(".", ",")} kr
                 </Typography>
               </Box>
               <Button
+                onClick={handleCheckout}
+                disabled={isSubmitting}
+                data-cy="checkout-button"
                 sx={{
                   p: 2,
-
                   width: "100%",
                   bgcolor: "primary.main",
                   color: "primary.contrastText",
                 }}
               >
                 <Typography sx={{ textTransform: "uppercase" }}>
-                  Checkout
+                  {isSubmitting ? "Placing order..." : "Checkout"}
                 </Typography>
               </Button>
             </Card>
