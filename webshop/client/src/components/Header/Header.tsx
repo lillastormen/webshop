@@ -122,6 +122,7 @@ export function Header() {
               to="/cart"
               data-cy="cart-link"
               variant="text"
+              aria-label="Cart"
             >
               <ShoppingCartIcon />
             </Button>
