@@ -63,9 +63,9 @@ Feature: Admin category management
   Scenario: Seeing the log out option on the category page
     Given I am logged in
     And I am on the category management page
-    Then The Admin link shows "Admin(Log out)"
+    Then the Admin link shows "Admin(Log out)"
 
   Scenario: Being sent back to the Shop page when going directly to the Category management page without being logged in
    Given I am not logged in
    When I go directly to the category management page
-   Then I am sent back to the Shop page
+   Then I am sent back to the shop page
