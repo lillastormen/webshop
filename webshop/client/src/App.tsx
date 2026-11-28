@@ -8,10 +8,18 @@ import { ProtectedAdminRoute } from "./components/ProtectedRoute";
 import Cart from "./components/Cart/Cart";
 import { useCart } from "./hooks/useCart";
 import { Container } from "@mui/material";
+import AdminOrdersPage from "./pages/Admin/AdminOrdersPage";
 
 function App() {
-  const { cartItems, addItem, removeItem, increaseQuantity, decreaseQuantity } =
-    useCart();
+  const {
+    cartItems,
+    addItem,
+    removeItem,
+    increaseQuantity,
+    decreaseQuantity,
+    clearCart,
+  } = useCart();
+
   return (
     <>
       <BrowserRouter>
@@ -36,16 +44,22 @@ function App() {
                 </ProtectedAdminRoute>
               }
             />
-
             <Route
               path="/admin/categories"
               element={
                 <ProtectedAdminRoute>
-                  <CategoryPage></CategoryPage>
+                  <CategoryPage />
                 </ProtectedAdminRoute>
               }
             />
-
+            <Route
+              path="/admin/orders"
+              element={
+                <ProtectedAdminRoute>
+                  <AdminOrdersPage />
+                </ProtectedAdminRoute>
+              }
+            />
             <Route
               path="/cart"
               element={
@@ -54,6 +68,7 @@ function App() {
                   increaseQuantity={increaseQuantity}
                   decreaseQuantity={decreaseQuantity}
                   removeItem={removeItem}
+                  clearCart={clearCart}
                 />
               }
             />

@@ -46,6 +46,7 @@ export async function getCategoriesController(_req: Request, res: Response) {
 }
 
 export async function createCategoryController(
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   req: Request<{}, {}, CreateCategoryInput>,
   res: Response,
 ) {
@@ -67,6 +68,7 @@ export async function createCategoryController(
 }
 
 export async function updateCategoryController(
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   req: Request<{ id: string }, {}, UpdateCategoryInput>,
   res: Response,
 ) {

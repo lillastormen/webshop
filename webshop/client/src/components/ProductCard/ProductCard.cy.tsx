@@ -16,7 +16,10 @@ describe('ProductCard', () => {
     const mountProductCard = (product: Product) => {
         cy.mount(
             <MemoryRouter>
-                <ProductCard product={product} />
+                <ProductCard 
+                    product={product} 
+                    addToCart={cy.stub().as('addToCart')}
+                />
             </MemoryRouter>
         )
     }
