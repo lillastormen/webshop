@@ -39,7 +39,7 @@ export async function createOrder(input: CreateOrderInput) {
         .returning();
 
       if (!product) {
-        throw new Error(`Product ${item.productId} unavaiable`);
+        throw new Error(`Product ${item.productId} unavaliable`);
       }
 
       await tx.insert(orderItems).values({

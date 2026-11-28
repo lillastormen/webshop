@@ -30,7 +30,7 @@ export async function createOrderController(
 ) {
   if (!isCreateOrderInput(req.body)) {
     res.status(400).json({
-      error: "Provide items array with productUd and quantity for each item",
+      error: "Provide items array with productId and quantity for each item",
     });
 
     return;
@@ -39,9 +39,9 @@ export async function createOrderController(
   try {
     const order = await createOrder(req.body);
 
-    res.status(200).json(order);
+    res.status(201).json(order);
   } catch (error) {
-    console.error("Failed to ccreate order: ", error);
+    console.error("Failed to create order: ", error);
 
     res.status(500).json({
       error: "Could not create order. Please try again",

@@ -90,7 +90,9 @@ export default function Cart({
           sx={{
             my: 2,
           }}
-        ></Alert>
+        >
+          {error}
+        </Alert>
       )}
 
       {items.length === 0 ? (

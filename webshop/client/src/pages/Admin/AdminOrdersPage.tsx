@@ -37,7 +37,7 @@ export default function AdminOrdersPage() {
 
   return (
     <>
-      <Typography component="h1" variant="h5" data-cy="admin-panel">
+      <Typography component="h1" variant="h5" data-cy="admin-orders">
         Shop Management
       </Typography>
 
@@ -101,7 +101,7 @@ export default function AdminOrdersPage() {
                 </TableRow>
               ))}
 
-              {orders.length === 9 && (
+              {orders.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={4}>No orders yet.</TableCell>
                 </TableRow>
