@@ -7,52 +7,59 @@ import { ProtectedAdminRoute } from "./components/ProtectedRoute";
 import Cart from "./components/Cart/Cart";
 import { useCart } from "./hooks/useCart";
 import { Container } from "@mui/material";
-
+import AdminOrdersPage from "./pages/Admin/AdminOrdersPage";
 
 function App() {
-
-  const { 
-    cartItems, 
+  const {
+    cartItems,
     addItem,
     removeItem,
     increaseQuantity,
-    decreaseQuantity
+    decreaseQuantity,
+    clearCart,
   } = useCart();
+
   return (
-    <>    
-    <BrowserRouter>
-      <Header />
+    <>
+      <BrowserRouter>
+        <Header />
 
-      <Container component="main" maxWidth="xl" sx={{ py: 3 }}>
-        <Routes>
-          <Route path="/" element={<ProductsPage addToCart={addItem}/>} />
-          <Route path="/products" element={<ProductsPage addToCart={addItem} />} />
-          <Route path="/products/:id" element={<ProductPage addToCart={addItem}/>} />
-          <Route
-            path="/admin"
-            element={
-              <ProtectedAdminRoute>
-                <Admin />
-              </ProtectedAdminRoute>
-            }
-          />
-          <Route 
-            path="/cart" 
-            element={
-              <Cart 
-                items={cartItems}
-                increaseQuantity={increaseQuantity}
-                decreaseQuantity={decreaseQuantity}
-                removeItem={removeItem}
-              />
-            } 
-          />
-        </Routes>
-      </Container>
-
-    </BrowserRouter>
+        <Container component="main" maxWidth="xl" sx={{ py: 3 }}>
+          <Routes>
+            <Route path="/" element={<ProductsPage addToCart={addItem} />} />
+            <Route
+              path="/products"
+              element={<ProductsPage addToCart={addItem} />}
+            />
+            <Route
+              path="/products/:id"
+              element={<ProductPage addToCart={addItem} />}
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedAdminRoute>
+                  <Admin />
+                </ProtectedAdminRoute>
+              }
+            />
+            <Route
+              path="/cart"
+              element={
+                <Cart
+                  items={cartItems}
+                  increaseQuantity={increaseQuantity}
+                  decreaseQuantity={decreaseQuantity}
+                  removeItem={removeItem}
+                  clearCart={clearCart}
+                />
+              }
+            />
+            <Route path="/admin/orders" element={<AdminOrdersPage />} />
+          </Routes>
+        </Container>
+      </BrowserRouter>
     </>
-
   );
 }
 

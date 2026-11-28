@@ -8,6 +8,7 @@ import {
   text,
   numeric,
   integer,
+  timestamp,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -42,5 +43,43 @@ export const products = pgTable(
     }).onDelete("restrict"),
     check("products_price_check", sql`price >= (0)::numeric`),
     check("products_stock_check", sql`stock >= 0`),
+  ],
+).enableRLS();
+
+export const orders = pgTable("orders", {
+  id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+
+  createdAt: timestamp("created_at", { withTimezone: true })
+    .defaultNow()
+    .notNull(),
+}).enableRLS();
+
+export const orderItems = pgTable(
+  "order_items",
+  {
+    id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+
+    orderId: bigint("order_id", { mode: "number" })
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+
+    productId: bigint("product_id", { mode: "number" }).references(
+      () => products.id,
+      { onDelete: "set null" },
+    ),
+
+    productName: varchar("product_name", { length: 255 }).notNull(),
+
+    quantity: integer().notNull(),
+
+    unitPrice: numeric("unit_price", {
+      precision: 10,
+      scale: 2,
+      mode: "number",
+    }).notNull(),
+  },
+  (table) => [
+    check("order_items_quantity_check", sql`${table.quantity} > 0`),
+    check("order_items_price_check", sql`${table.unitPrice} >= 0`),
   ],
 ).enableRLS();

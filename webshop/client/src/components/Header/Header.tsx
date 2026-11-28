@@ -5,8 +5,8 @@ import { isAuthApiError } from "@supabase/supabase-js";
 import { LoginModal } from "../Auth/LoginModal";
 import type { LoginData } from "../Auth/Login";
 import { AppBar, Button, Container, Toolbar } from "@mui/material";
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
@@ -31,7 +31,8 @@ export function Header() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  const isOnAdminPage = location.pathname === "/admin";
+  const isOnAdminPage =
+    location.pathname === "/admin" || location.pathname.startsWith("/admin");
 
   const adminLinkStatusText = !isLoggedIn
     ? "Admin(Not logged in)"
@@ -90,14 +91,14 @@ export function Header() {
 
   return (
     <>
-      <AppBar 
+      <AppBar
         position="static"
         color="inherit"
         elevation={0}
         sx={{
-          bgcolor: 'background.paper',
+          bgcolor: "background.paper",
           borderBottom: 1,
-          borderColor: 'divider'
+          borderColor: "divider",
         }}
       >
         <Container maxWidth="xl">
@@ -105,14 +106,14 @@ export function Header() {
             component="nav"
             aria-label="main-navigation"
             disableGutters
-            sx={{ gap: 1, flexWrap: 'wrap', py: 1 }}
+            sx={{ gap: 1, flexWrap: "wrap", py: 1 }}
           >
             <Button
               component={Link}
               to="/"
               data-cy="shop-link"
               color="inherit"
-              sx={{ mr: 'auto', fontSize: '1rem', fontWeight: 600 }}
+              sx={{ mr: "auto", fontSize: "1rem", fontWeight: 600 }}
             >
               SHOP
             </Button>
@@ -150,6 +151,5 @@ export function Header() {
         />
       )}
     </>
-
   );
 }

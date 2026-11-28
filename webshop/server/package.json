@@ -6,7 +6,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx watch src/local.ts",
-    "build": "tsc",
+    "build": "tsc -p tsconfig.build.json",
     "start": "node dist/local.js",
     "typecheck": "tsc --noEmit",
     "test": ""
@@ -25,9 +25,11 @@
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/node": "^26.6.5",
+    "@types/node": "^26.6.10",
     "@types/pg": "^8.23.1",
+    "cypress": "^16.2.0",
     "drizzle-kit": "^0.31.11",
+    "prettier": "3.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }
