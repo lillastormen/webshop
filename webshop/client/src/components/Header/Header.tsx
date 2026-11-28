@@ -31,12 +31,7 @@ export function Header() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-<<<<<<< HEAD
   const isOnAdminPage = location.pathname.startsWith("/admin");
-=======
-  const isOnAdminPage =
-    location.pathname === "/admin" || location.pathname.startsWith("/admin");
->>>>>>> e9bef34bf67883d18c8785690f724bb3c28a2a2e
 
   const adminLinkStatusText = !isLoggedIn
     ? "Admin(Not logged in)"

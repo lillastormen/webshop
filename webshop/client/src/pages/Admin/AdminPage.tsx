@@ -30,10 +30,6 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { useCategories } from "../../hooks/useCategories";
 import CategorySelect from "./CategorySelect";
 import NumberInput from "./NumberInput";
-<<<<<<< HEAD
-=======
-import { Link } from "react-router";
->>>>>>> e9bef34bf67883d18c8785690f724bb3c28a2a2e
 
 const emptyForm: CreateProductInput = {
   name: "",
@@ -141,11 +137,7 @@ export default function AdminPage() {
   return (
     <>
       <Typography component="h1" variant="h5" data-cy="admin-panel">
-<<<<<<< HEAD
-        Product Management
-=======
         Shop Management
->>>>>>> e9bef34bf67883d18c8785690f724bb3c28a2a2e
       </Typography>
 
       <Stack direction="row" spacing={3} sx={{ my: 3 }}>
@@ -153,8 +145,7 @@ export default function AdminPage() {
           Products
         </Button>
 
-<<<<<<< HEAD
-        <Button component="a" href="#products" disabled={editingId !== null}>
+        <Button component="a" href="#add-product" disabled={editingId !== null}>
           Add new product
         </Button>
 
@@ -164,14 +155,10 @@ export default function AdminPage() {
           data-cy="manage-categories-link"
         >
           Manage Categories
-=======
-        <Button component="a" href="#add-product" disabled={editingId !== null}>
-          Add new product
         </Button>
 
         <Button component={Link} to="/admin/orders" data-cy="admin-orders-link">
           Orders
->>>>>>> e9bef34bf67883d18c8785690f724bb3c28a2a2e
         </Button>
       </Stack>
 
@@ -334,11 +321,7 @@ export default function AdminPage() {
       </Box>
 
       {editingId === null && (
-<<<<<<< HEAD
-        <Box id="#add-product" sx={{ mt: 3, scrollMarginTop: 80 }}>
-=======
         <Box id="add-product" sx={{ mt: 3, scrollMarginTop: 80 }}>
->>>>>>> e9bef34bf67883d18c8785690f724bb3c28a2a2e
           <Typography variant="h6">Add new product</Typography>
 
           <Card sx={{ p: { xs: 2, md: 3 } }}>
