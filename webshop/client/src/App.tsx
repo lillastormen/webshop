@@ -7,6 +7,7 @@ import { ProtectedAdminRoute } from "./components/ProtectedRoute";
 import Cart from "./components/Cart/Cart";
 import { useCart } from "./hooks/useCart";
 import { Container } from "@mui/material";
+import AdminOrdersPage from "./pages/Admin/AdminOrdersPage";
 
 function App() {
   const {
@@ -54,6 +55,7 @@ function App() {
                 />
               }
             />
+            <Route path="/admin/orders" element={<AdminOrdersPage />} />
           </Routes>
         </Container>
       </BrowserRouter>
