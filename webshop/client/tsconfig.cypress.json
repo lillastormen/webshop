@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.cypress.tsbuildinfo",
+    "types": ["vite/client", "cypress"]
+  },
+  "include": ["src/**/*.cy.ts", "src/**/*.cy.tsx", "cypress/support/**/*.ts"],
+  "exclude": []
+}

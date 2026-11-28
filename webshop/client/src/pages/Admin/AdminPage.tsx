@@ -4,6 +4,7 @@ import {
   updateProduct,
   deleteProduct,
 } from "../../services/productService";
+import { Link } from "react-router";
 import type { CreateProductInput } from "../../types/Product";
 import type { Product } from "../../types/Product";
 import { useProducts } from "../../hooks/useProducts";
@@ -29,7 +30,6 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { useCategories } from "../../hooks/useCategories";
 import CategorySelect from "./CategorySelect";
 import NumberInput from "./NumberInput";
-import { Link } from "react-router";
 
 const emptyForm: CreateProductInput = {
   name: "",
@@ -147,6 +147,14 @@ export default function AdminPage() {
 
         <Button component="a" href="#add-product" disabled={editingId !== null}>
           Add new product
+        </Button>
+
+        <Button
+          component={Link}
+          to="/admin/categories"
+          data-cy="manage-categories-link"
+        >
+          Manage Categories
         </Button>
 
         <Button component={Link} to="/admin/orders" data-cy="admin-orders-link">

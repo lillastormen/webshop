@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router";
 import ProductsPage from "./pages/ProductsPage/ProductsPage";
 import ProductPage from "./pages/ProductPage/ProductPage";
 import Admin from "./pages/Admin/AdminPage";
+import CategoryPage from "./pages/Admin/CategoriesPage";
 import { Header } from "./components/Header/Header";
 import { ProtectedAdminRoute } from "./components/ProtectedRoute";
 import Cart from "./components/Cart/Cart";
@@ -44,6 +45,22 @@ function App() {
               }
             />
             <Route
+              path="/admin/categories"
+              element={
+                <ProtectedAdminRoute>
+                  <CategoryPage />
+                </ProtectedAdminRoute>
+              }
+            />
+            <Route
+              path="/admin/orders"
+              element={
+                <ProtectedAdminRoute>
+                  <AdminOrdersPage />
+                </ProtectedAdminRoute>
+              }
+            />
+            <Route
               path="/cart"
               element={
                 <Cart
@@ -55,7 +72,6 @@ function App() {
                 />
               }
             />
-            <Route path="/admin/orders" element={<AdminOrdersPage />} />
           </Routes>
         </Container>
       </BrowserRouter>
