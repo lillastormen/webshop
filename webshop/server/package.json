@@ -9,7 +9,10 @@
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/local.js",
     "typecheck": "tsc --noEmit",
-    "test": ""
+    "test": "",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
@@ -23,14 +26,19 @@
     "postgres": "^4.1.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.10",
     "@types/pg": "^8.23.1",
     "cypress": "^16.2.0",
     "drizzle-kit": "^0.31.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.14.0",
     "prettier": "3.10.1",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
