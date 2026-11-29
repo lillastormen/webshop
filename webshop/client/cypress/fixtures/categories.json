@@ -1,6 +1,6 @@
 [
-    { "id": 1, "name": "Clothing" },
-    { "id": 2, "name": "Electronics" },
-    { "id": 3, "name": "Beauty" },
-    { "id": 4, "name": "Sports" }
+  { "id": 1, "name": "Clothing" },
+  { "id": 2, "name": "Electronics" },
+  { "id": 3, "name": "Beauty" },
+  { "id": 4, "name": "Sports" }
 ]
