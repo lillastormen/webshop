@@ -3,36 +3,36 @@ import { getProducts } from "../services/productService";
 import type { Product } from "../types/Product";
 
 export function useProducts() {
-    const [products, setProducts] = useState<Product[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-    //useCallback keeps the function reference stable between renders
-    const loadProducts = useCallback(async () => {
-        setLoading(true);
+  //useCallback keeps the function reference stable between renders
+  const loadProducts = useCallback(async () => {
+    setLoading(true);
 
-        try {
-            const data = await getProducts();
-            setProducts(data);
-            setError(null);
-        } catch (error) {
-            console.error('Failed to fetch products:', error)
-            setError('Could not load products');
-        } finally {
-            setLoading(false);
-        }
-    }, []);
-
-    useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        void loadProducts();
-    }, [loadProducts]);
-
-    return {
-        products,
-        loading,
-        error,
-        setError,
-        loadProducts
+    try {
+      const data = await getProducts();
+      setProducts(data);
+      setError(null);
+    } catch (error) {
+      console.error("Failed to fetch products:", error);
+      setError("Could not load products");
+    } finally {
+      setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadProducts();
+  }, [loadProducts]);
+
+  return {
+    products,
+    loading,
+    error,
+    setError,
+    loadProducts,
+  };
 }
