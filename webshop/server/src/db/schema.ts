@@ -83,3 +83,12 @@ export const orderItems = pgTable(
     check("order_items_price_check", sql`${table.unitPrice} >= 0`),
   ],
 ).enableRLS();
+
+export const users = pgTable("users", {
+  id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  email: text().notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true, mode: "string" })
+    .defaultNow()
+    .notNull(),
+}).enableRLS();
