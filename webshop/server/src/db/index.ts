@@ -10,7 +10,7 @@ if (!databaseUrl) {
   throw new Error("DATABASE_URL is missing in server/.env");
 }
 
-const client = postgres(databaseUrl);
+export const client = postgres(databaseUrl);
 
 export const db = drizzle(client, {
   schema: { ...schema, ...relations },
