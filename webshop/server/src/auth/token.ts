@@ -1,4 +1,4 @@
-import { Jwt } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 import type { CookieOptions } from "express";
 import type { AuthUser } from "./authService.js";
 
@@ -21,4 +21,22 @@ function getSecret() {
   return secret;
 }
 
-export function createToken() {}
+export function createToken(user: AuthUser) {
+  return jwt.sign({ sub: String(user.id), email: user.email }, getSecret(), {
+    expiresIn: "8h",
+  });
+}
+
+export function verifyToken(token: string): AuthUser | null {
+  try {
+    const payload = jwt.verify(token, getSecret());
+
+    if (typeof payload === "string") {
+      return null;
+    }
+
+    return { id: Number(payload.sub), email: String(payload.email) };
+  } catch {
+    return null;
+  }
+}
