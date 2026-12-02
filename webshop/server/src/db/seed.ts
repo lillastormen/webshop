@@ -29,4 +29,4 @@ seedAdmin()
     console.error(error);
     process.exitCode = 1;
   })
-  .finally(() => client.end);
+  .finally(() => client.end());
