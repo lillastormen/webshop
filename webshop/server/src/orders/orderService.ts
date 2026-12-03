@@ -1,7 +1,7 @@
 import { db } from "../db/index.js";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { orders, orderItems, products } from "../db/schema.js";
-import type { CreateOrderInput } from "./types.js";
+import type { CreateOrderInput, OrderStatus } from "./types.js";
 
 export async function createOrder(input: CreateOrderInput) {
   if (input.items.length === 0) {
@@ -64,4 +64,14 @@ export async function getOrders() {
     ...order,
     items: allItems.filter((item) => item.orderId === order.id),
   }));
+}
+
+export async function updateOrderStatus(id: number, status: OrderStatus) {
+  const [order] = await db
+    .update(orders)
+    .set({ status })
+    .where(eq(orders.id, id))
+    .returning();
+
+  return order ?? null;
 }

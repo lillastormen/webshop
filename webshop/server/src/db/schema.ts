@@ -46,8 +46,17 @@ export const products = pgTable(
   ],
 ).enableRLS();
 
+export const orderStatuses = pgTable("order_statuses", {
+  code: varchar({ length: 32 }).primaryKey(),
+}).enableRLS();
+
 export const orders = pgTable("orders", {
   id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+
+  status: varchar({ length: 32 })
+    .default("confirmed")
+    .notNull()
+    .references(() => orderStatuses.code, { onDelete: "restrict" }),
 
   createdAt: timestamp("created_at", { withTimezone: true })
     .defaultNow()
