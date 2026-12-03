@@ -7,6 +7,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
 
   if (!user) {
     res.status(401).json({ error: "Not logged in" });
+    return;
   }
 
   res.locals.user = user;
