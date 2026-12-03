@@ -6,3 +6,5 @@ export type CreateOrderItemInput = {
 export type CreateOrderInput = {
   items: CreateOrderItemInput[];
 };
+
+export type OrderStatus = "confirmed" | "shipped" | "delivered" | "cancelled";

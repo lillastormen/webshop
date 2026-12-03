@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { createOrder, getOrders } from "./orderService.js";
+import { createOrder, getOrders, updateOrderStatus } from "./orderService.js";
 import type { CreateOrderInput } from "./types.js";
 
 function isCreateOrderInput(body: unknown): body is CreateOrderInput {
@@ -59,6 +59,54 @@ export async function getOrdersController(req: Request, res: Response) {
 
     res.status(500).json({
       error: "Could not fetch orders. Please try again",
+    });
+  }
+}
+
+export async function updateOrderStatusController(
+  req: Request<{ id: string }, unknown, unknown>,
+  res: Response,
+) {
+  const id = Number(req.params.id);
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    res.status(400).json({ error: "Invalid order ID" });
+    return;
+  }
+
+  const body = req.body;
+
+  if (typeof body !== "object" || body === null || !("status" in body)) {
+    res.status(400).json({ error: "Provide an order status" });
+    return;
+  }
+
+  const status = body.status;
+
+  if (
+    status !== "confirmed" &&
+    status !== "shipped" &&
+    status !== "delivered" &&
+    status !== "cancelled"
+  ) {
+    res.status(400).json({ error: "Invalid order status" });
+    return;
+  }
+
+  try {
+    const order = await updateOrderStatus(id, status);
+
+    if (!order) {
+      res.status(400).json({ error: "Order not found" });
+      return;
+    }
+
+    res.status(200).json(order);
+  } catch (error) {
+    console.error("Failed to update order status: ", error);
+
+    res.status(500).json({
+      error: "Could not update order status. Please try again.",
     });
   }
 }
