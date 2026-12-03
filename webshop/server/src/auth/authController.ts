@@ -6,7 +6,6 @@ import {
   cookieOptions,
   createToken,
 } from "./token.js";
-import { error } from "node:console";
 
 export async function loginController(req: Request, res: Response) {
   const { email, password } = req.body ?? {};
@@ -18,6 +17,8 @@ export async function loginController(req: Request, res: Response) {
     !password
   ) {
     res.status(400).json({ error: "Email and password are required" });
+
+    return;
   }
 
   try {
@@ -25,9 +26,11 @@ export async function loginController(req: Request, res: Response) {
 
     if (!user) {
       res.status(401).json({ error: "Invalid login credentials" });
+
+      return;
     }
 
-    res.cookie(AUTH_COOKIE, createToken(), {
+    res.cookie(AUTH_COOKIE, createToken(user), {
       ...cookieOptions,
       maxAge: TOKEN_LIFETIME_MS,
     });

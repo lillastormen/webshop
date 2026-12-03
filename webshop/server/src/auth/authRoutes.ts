@@ -9,5 +9,5 @@ import { requireAuth } from "../middleware/requireAuth.js";
 export const authRouter = Router();
 
 authRouter.post("/login", loginController);
-authRouter.post("logout", logoutController);
-authRouter.get("/checkLoggedIn", checkIfLoggedInController);
+authRouter.post("/logout", logoutController);
+authRouter.get("/checkLoggedIn", requireAuth, checkIfLoggedInController);
