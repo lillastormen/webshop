@@ -1,22 +1,8 @@
 /// <reference types="cypress" />
-import { createFakeSession } from "./fakeSession";
-
-const getSupabaseStorageKey = (): string => {
-  const url = Cypress.expose("SUPABASE_URL") as string;
-  const projectRef = new URL(url).hostname.split(".")[0];
-
-  return `sb-${projectRef}-auth-token`;
-};
+import { stubAuth } from "./fakeAuth";
 
 Cypress.Commands.add("loginAsAdmin", () => {
-  cy.visit("/", {
-    onBeforeLoad(win) {
-      win.localStorage.setItem(
-        getSupabaseStorageKey(),
-        JSON.stringify(createFakeSession()),
-      );
-    },
-  });
+  stubAuth(true);
 });
 
 declare global {
