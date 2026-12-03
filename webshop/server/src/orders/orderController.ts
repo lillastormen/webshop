@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { createOrder, getOrders, updateOrderStatus } from "./orderService.js";
-import type { CreateOrderInput } from "./types.js";
+import { isOrderStatus, type CreateOrderInput } from "./types.js";
 
 function isCreateOrderInput(body: unknown): body is CreateOrderInput {
   if (
@@ -83,13 +83,8 @@ export async function updateOrderStatusController(
 
   const status = body.status;
 
-  if (
-    status !== "confirmed" &&
-    status !== "shipped" &&
-    status !== "delivered" &&
-    status !== "cancelled"
-  ) {
-    res.status(400).json({ error: "Invalid order status" });
+  if (!isOrderStatus(status)) {
+    res.status(400).json({ error: "invalid order status" });
     return;
   }
 
@@ -97,7 +92,7 @@ export async function updateOrderStatusController(
     const order = await updateOrderStatus(id, status);
 
     if (!order) {
-      res.status(400).json({ error: "Order not found" });
+      res.status(404).json({ error: "Order not found" });
       return;
     }
 
