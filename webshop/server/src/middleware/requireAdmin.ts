@@ -12,7 +12,7 @@ export const requireAdmin: RequestHandler = async (req, res, next) => {
   const { data, error } = await supabase.auth.getUser(token);
 
   if (error && (!error.status || error.status >= 500)) {
-    res.status(503).json({ error: "Authrntication service unavailable" });
+    res.status(503).json({ error: "Authentication service unavailable" });
     return;
   }
 
