@@ -7,12 +7,12 @@ import {
   updateProductController,
 } from "./productController.js";
 import { validateId } from "../middleware/validateId.js";
-import { requireAdmin } from "../middleware/requireAdmin.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 export const productRouter = Router();
 
 productRouter.get("/:id", validateId, getProductByIdController);
 productRouter.get("/", getProductsController);
-productRouter.post("/", requireAdmin, createProductController);
-productRouter.patch("/:id", requireAdmin, validateId, updateProductController);
-productRouter.delete("/:id", requireAdmin, validateId, deleteProductController);
+productRouter.post("/", requireAuth, createProductController);
+productRouter.patch("/:id", requireAuth, validateId, updateProductController);
+productRouter.delete("/:id", requireAuth, validateId, deleteProductController);

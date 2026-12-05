@@ -1,13 +1,10 @@
 import { defineConfig } from "cypress";
 import execa from "execa";
 import { existsSync } from "fs";
-import { loadEnv } from "vite";
 import { addCucumberPreprocessorPlugin } from "@badeball/cypress-cucumber-preprocessor";
 import { createEsbuildPlugin } from "@badeball/cypress-cucumber-preprocessor/esbuild";
 import createBundler from "@bahmutov/cypress-esbuild-preprocessor";
 import codeCoverageTask from "@cypress/code-coverage/task";
-
-const env = loadEnv("development", process.cwd(), "");
 
 const BRAVE_PATH =
   "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser";
@@ -92,9 +89,5 @@ export default defineConfig({
     setupNodeEvents: setupE2eNodeEvents,
 
     baseUrl: "http://localhost:5173",
-  },
-
-  expose: {
-    SUPABASE_URL: env.VITE_SUPABASE_URL,
   },
 });

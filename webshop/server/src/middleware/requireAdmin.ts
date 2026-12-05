@@ -1,4 +1,4 @@
-import type { RequestHandler } from "express";
+/*import type { RequestHandler } from "express";
 import { supabase } from "../db/supabase.js";
 
 export const requireAdmin: RequestHandler = async (req, res, next) => {
@@ -27,4 +27,4 @@ export const requireAdmin: RequestHandler = async (req, res, next) => {
   }
 
   next();
-};
+};*/
