@@ -1,8 +1,5 @@
 import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
-import { createFakeSession } from "../fakeSession";
-
-const SUPABASE_LOGIN_URL = "**/auth/v1/token*";
-const SUPABASE_LOGOUT_URL = "**/auth/v1/logout*";
+import { AUTH_URLS, stubAuth } from "../fakeAuth";
 
 const fillInFormAndSubmit = (email: string, password: string) => {
   cy.get('[data-cy="login-email"]').type(email);
@@ -11,7 +8,7 @@ const fillInFormAndSubmit = (email: string, password: string) => {
 };
 
 Given("I am not logged in", () => {
-  cy.clearLocalStorage();
+  stubAuth(false);
 });
 
 Given("I am logged in", () => {
@@ -23,10 +20,7 @@ Given("I am on the shop page", () => {
 });
 
 Given("the login modal is open", () => {
-  cy.intercept("POST", SUPABASE_LOGIN_URL, {
-    statusCode: 200,
-    body: createFakeSession(),
-  });
+  stubAuth(false);
 
   cy.visit("/");
   cy.get('[data-cy="admin-link"]').click();
@@ -39,12 +33,10 @@ Given("there is a {word} error", (problem: string) => {
       ? { forceNetworkError: true }
       : { statusCode: 500, body: {} };
 
-  cy.intercept("POST", SUPABASE_LOGIN_URL, response);
+  cy.intercept("POST", AUTH_URLS.login, response).as("login");
 });
 
 Given("I am in the Admin Panel", () => {
-  cy.intercept("POST", SUPABASE_LOGOUT_URL, { statusCode: 204 });
-
   cy.visit("/admin");
   cy.get('[data-cy="admin-panel"]').should("be.visible");
 });
@@ -55,17 +47,17 @@ When("I click on Admin", () => {
 
 When("I log in with correct credentials", () => {
   fillInFormAndSubmit("admin@test.com", "secret12345");
+
+  cy.wait("@login")
+    .its("request.body")
+    .should("deep.equal", { email: "admin@test.com", password: "secret12345" });
 });
 
 When("I log in with wrong credentials", () => {
-  cy.intercept("POST", SUPABASE_LOGIN_URL, {
-    statusCode: 400,
-    body: {
-      code: 400,
-      error_code: "invalid_credentials",
-      msg: "Invalid login credentials",
-    },
-  });
+  cy.intercept("POST", AUTH_URLS.login, {
+    statusCode: 401,
+    body: { error: "Invalid login credentials" },
+  }).as("login");
 
   fillInFormAndSubmit("admin@test.com", "wrongpassword");
 });
@@ -108,6 +100,7 @@ Then(
 );
 
 Then("I am logged out and sent to the shop page", () => {
+  cy.wait("@logout");
   cy.location("pathname").should("eq", "/");
 });
 

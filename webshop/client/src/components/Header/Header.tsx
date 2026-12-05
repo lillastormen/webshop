@@ -1,12 +1,16 @@
 import { useState, useEffect, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { supabase } from "../../services/supabase";
-import { isAuthApiError } from "@supabase/supabase-js";
 import { LoginModal } from "../Auth/LoginModal";
 import type { LoginData } from "../Auth/Login";
 import { AppBar, Button, Container, Toolbar } from "@mui/material";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import {
+  checkLoggedIn,
+  InvalidCredentialsError,
+  login,
+  logout,
+} from "../../services/authService";
 
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
@@ -20,15 +24,7 @@ export function Header() {
   const location = useLocation();
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setIsLoggedIn(data.session !== null);
-    });
-
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      setIsLoggedIn(session !== null);
-    });
-
-    return () => data.subscription.unsubscribe();
+    checkLoggedIn().then(setIsLoggedIn);
   }, []);
 
   const isOnAdminPage = location.pathname.startsWith("/admin");
@@ -42,12 +38,11 @@ export function Header() {
   async function handleIsAdminLoggedIn(e: MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
 
-    const { data } = await supabase.auth.getSession();
-
-    const hasSession = data.session !== null;
+    const hasSession = await checkLoggedIn();
 
     if (hasSession && isOnAdminPage) {
-      await supabase.auth.signOut();
+      await logout();
+      setIsLoggedIn(false);
       navigate("/");
       return;
     }
@@ -63,23 +58,17 @@ export function Header() {
     setLoginError(undefined);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
+      await login(email, password);
 
-      if (error) {
-        const isWrongCredentials =
-          isAuthApiError(error) && error.status === 400;
-
-        setLoginError(isWrongCredentials ? error.message : GENERIC_ERROR);
-        return;
-      }
-
+      setIsLoggedIn(true);
       setIsAdminModalOpen(false);
       navigate("/admin");
-    } catch {
-      setLoginError(GENERIC_ERROR);
+    } catch (error) {
+      setLoginError(
+        error instanceof InvalidCredentialsError
+          ? error.message
+          : GENERIC_ERROR,
+      );
     }
   }
 

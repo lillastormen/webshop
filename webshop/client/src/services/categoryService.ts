@@ -1,20 +1,7 @@
 import type { Category } from "../types/Category";
-
-import { getAuthHeaders } from "./authHeaders";
+import { getErrorMessage } from "./getErrorMessage";
 
 const API_URL = import.meta.env.VITE_API_URL;
-
-async function getErrorMessage(
-  response: Response,
-  fallback: string,
-): Promise<string> {
-  try {
-    const body = await response.json();
-    return typeof body?.error === "string" ? body.error : fallback;
-  } catch {
-    return fallback;
-  }
-}
 
 export async function getCategories(): Promise<Category[]> {
   const response = await fetch(`${API_URL}/api/categories`);
@@ -29,8 +16,8 @@ export async function getCategories(): Promise<Category[]> {
 export async function createCategory(name: string): Promise<Category> {
   const response = await fetch(`${API_URL}/api/categories`, {
     method: "POST",
+    credentials: "include",
     headers: {
-      ...(await getAuthHeaders()),
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ name }),
@@ -51,8 +38,8 @@ export async function updateCategory(
 ): Promise<Category> {
   const response = await fetch(`${API_URL}/api/categories/${id}`, {
     method: "PATCH",
+    credentials: "include",
     headers: {
-      ...(await getAuthHeaders()),
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ name }),
@@ -70,7 +57,7 @@ export async function updateCategory(
 export async function deleteCategory(id: number): Promise<void> {
   const response = await fetch(`${API_URL}/api/categories/${id}`, {
     method: "DELETE",
-    headers: await getAuthHeaders(),
+    credentials: "include",
   });
 
   if (!response.ok) {

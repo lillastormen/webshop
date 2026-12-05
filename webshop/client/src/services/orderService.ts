@@ -1,5 +1,4 @@
 import type { CreateOrderInput, Order, OrderWithItems } from "../types/Order";
-import { getAuthHeaders } from "./authHeaders";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -20,10 +19,8 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
 }
 
 export async function getOrders(): Promise<OrderWithItems[]> {
-  const headers = await getAuthHeaders();
-
   const response = await fetch(`${API_URL}/api/orders`, {
-    headers,
+    credentials: "include",
   });
 
   if (!response.ok) {

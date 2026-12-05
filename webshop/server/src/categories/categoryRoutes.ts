@@ -7,22 +7,17 @@ import {
   updateCategoryController,
 } from "./categoryController.js";
 import { validateId } from "../middleware/validateId.js";
-import { requireAdmin } from "../middleware/requireAdmin.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 export const categoryRouter = Router();
 
 categoryRouter.get("/:id", validateId, getCategoryByIdController);
 categoryRouter.get("/", getCategoriesController);
-categoryRouter.post("/", requireAdmin, createCategoryController);
-categoryRouter.patch(
-  "/:id",
-  requireAdmin,
-  validateId,
-  updateCategoryController,
-);
+categoryRouter.post("/", requireAuth, createCategoryController);
+categoryRouter.patch("/:id", requireAuth, validateId, updateCategoryController);
 categoryRouter.delete(
   "/:id",
-  requireAdmin,
+  requireAuth,
   validateId,
   deleteCategoryController,
 );

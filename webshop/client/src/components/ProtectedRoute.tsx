@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Navigate } from "react-router";
-import { supabase } from "../services/supabase";
+import { checkLoggedIn } from "../services/authService";
 
 type ProtectedAdminRouteProps = {
   children: ReactNode;
@@ -14,9 +14,9 @@ export function ProtectedAdminRoute({ children }: ProtectedAdminRouteProps) {
   useEffect(() => {
     let isMounted = true;
 
-    supabase.auth.getSession().then(({ data }) => {
+    checkLoggedIn().then((isLoggedIn) => {
       if (isMounted) {
-        setStatus(data.session ? "authenticated" : "unauthenticated");
+        setStatus(isLoggedIn ? "authenticated" : "unauthenticated");
       }
     });
 

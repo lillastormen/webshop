@@ -4,10 +4,10 @@ import {
   getOrdersController,
   updateOrderStatusController,
 } from "./orderController.js";
-import { requireAdmin } from "../middleware/requireAdmin.js";
+import { requireAuth } from "../middleware/requireAuth.js";
 
 export const orderRouter = Router();
 
 orderRouter.post("/", createOrderController);
-orderRouter.get("/", requireAdmin, getOrdersController);
-orderRouter.patch("/:id/status", requireAdmin, updateOrderStatusController);
+orderRouter.get("/", requireAuth, getOrdersController);
+orderRouter.patch("/:id/status", requireAuth, updateOrderStatusController);
